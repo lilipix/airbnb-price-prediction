@@ -1,0 +1,21 @@
+{
+  "params": {
+    "min_samples_leaf": 20,
+    "max_leaf_nodes": 127,
+    "max_iter": 600,
+    "learning_rate": 0.03,
+    "l2_regularization": 1
+  },
+  "metrics": {
+    "Model": "HistGradientBoosting",
+    "MAE": 81.04044169198266,
+    "RMSE": 335.7932883243606,
+    "R2": 0.41173957479235745,
+    "Observations": 26438,
+    "CV MAE": 85.32369779537832,
+    "CV std": 4.6021146443202925,
+    "Search time (s)": 142.01891738500854,
+    "Training time (s)": 8.155404806137085,
+    "Prediction time (s)": 0.7811684059997788
+  }
+}

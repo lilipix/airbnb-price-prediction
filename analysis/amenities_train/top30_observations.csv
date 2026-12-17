@@ -1,0 +1,31 @@
+type,equipement,zone,avec,sans,presence_pct,mediane_avec_eur,mediane_sans_eur,ecart_eur
+brut,Kitchen,Ensemble,112591,10524,91.452,181.5,139.9,41.6
+brut,Wifi,Ensemble,110078,13037,89.411,183.0,137.0,46.0
+brut,Hot water,Ensemble,104581,18534,84.946,180.0,161.655,18.345
+brut,Smoke alarm,Ensemble,96221,26894,78.155,181.67,164.33,17.34
+brut,Dishes and silverware,Ensemble,94250,28865,76.554,183.0,160.0,23.0
+brut,Hair dryer,Ensemble,94037,29078,76.381,191.0,138.0,53.0
+brut,Bed linens,Ensemble,92544,30571,75.169,185.0,154.0,31.0
+brut,Cooking basics,Ensemble,88540,34575,71.917,184.14,159.0,25.14
+brut,Hangers,Ensemble,86802,36313,70.505,184.0,162.25,21.75
+brut,Refrigerator,Ensemble,84434,38681,68.581,185.5,160.0,25.5
+brut,Iron,Ensemble,83346,39769,67.698,200.0,140.0,60.0
+brut,Essentials,Ensemble,83060,40055,67.465,188.0,157.6,30.4
+brut,Microwave,Ensemble,79542,43573,64.608,185.67,164.0,21.67
+brut,Hot water kettle,Ensemble,73940,49175,60.058,194.0,155.0,39.0
+brut,TV,Ensemble,72042,51073,58.516,189.0,163.0,26.0
+brut,Washer,Ensemble,70638,52477,57.376,191.0,160.0,31.0
+brut,Heating,Ensemble,70144,52971,56.974,182.75,171.43,11.32
+brut,Wine glasses,Ensemble,67373,55742,54.724,199.73,152.0,47.73
+brut,Dining table,Ensemble,63347,59768,51.454,198.0,158.0,40.0
+brut,Cleaning products,Ensemble,62798,60317,51.008,186.63,168.0,18.63
+brut,Toaster,Ensemble,62620,60495,50.863,205.855,153.67,52.185
+brut,Shampoo,Ensemble,60350,62765,49.019,200.0,156.5,43.5
+brut,Baking sheet,Ensemble,60308,62807,48.985,187.0,168.5,18.5
+brut,Dedicated workspace,Ensemble,60018,63097,48.75,195.0,163.0,32.0
+brut,Shower gel,Ensemble,59562,63553,48.379,198.0,159.12,38.88
+brut,Freezer,Ensemble,58867,64248,47.815,207.33,154.06,53.27
+brut,Dishwasher,Ensemble,53638,69477,43.567,233.0,146.36,86.64
+brut,Oven,Ensemble,51922,71193,42.174,207.33,159.6,47.73
+brut,Drying rack for clothing,Ensemble,49427,73688,40.147,183.0,173.0,10.0
+brut,Coffee,Ensemble,48726,74389,39.578,200.0,163.0,37.0

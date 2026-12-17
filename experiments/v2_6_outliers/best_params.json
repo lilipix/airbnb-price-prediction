@@ -1,0 +1,15 @@
+{
+  "CatBoost": {
+    "learning_rate": 0.1,
+    "l2_leaf_reg": 10,
+    "iterations": 1000,
+    "depth": 8
+  },
+  "HistGradientBoosting": {
+    "min_samples_leaf": 20,
+    "max_leaf_nodes": 127,
+    "max_iter": 600,
+    "learning_rate": 0.03,
+    "l2_regularization": 1
+  }
+}

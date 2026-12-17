@@ -1,0 +1,34 @@
+{
+  "experiment": "V2.1_temporal",
+  "target": "price",
+  "features_file": "features.json",
+  "models": {
+    "Ridge": "ridge.joblib",
+    "KNN": "knn.joblib",
+    "Random Forest": "random_forest.joblib",
+    "Gradient Boosting": "gradient_boosting.joblib",
+    "HistGradientBoosting": "hist_gradient_boosting.joblib",
+    "CatBoost": "catboost.joblib"
+  },
+  "best_model": "CatBoost",
+  "best_model_mae_validation": 100.19801787590883,
+  "selection_metric": "MAE",
+  "selection_split": "validation",
+  "training_complete": true,
+  "split": {
+    "method": "GroupShuffleSplit",
+    "group": "id",
+    "test_size_first_split": 0.3,
+    "test_size_second_split": 0.5,
+    "random_state": 42
+  },
+  "price_transform": null,
+  "outlier_removal": false,
+  "versions": {
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "joblib": "1.6.0"
+  }
+}

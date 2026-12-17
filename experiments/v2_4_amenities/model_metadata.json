@@ -1,0 +1,80 @@
+{
+  "experiment": "V2.4",
+  "reference": "V2.3",
+  "models": {
+    "CatBoost": "catboost.joblib",
+    "HistGradientBoosting": "histgradientboosting.joblib",
+    "Random Forest": "random_forest.joblib"
+  },
+  "features_file": "features.json",
+  "features": [
+    "ville",
+    "neighbourhood_cleansed",
+    "property_type",
+    "room_type",
+    "latitude",
+    "longitude",
+    "accommodates",
+    "bathrooms",
+    "bedrooms",
+    "beds",
+    "minimum_nights",
+    "number_of_reviews",
+    "review_scores_rating",
+    "host_is_superhost",
+    "sdb_partagee",
+    "sans_avis",
+    "mois_snapshot",
+    "has_dryer",
+    "has_ac",
+    "has_dishwasher",
+    "has_pool",
+    "has_bathtub",
+    "has_workspace",
+    "has_balcony"
+  ],
+  "categorical_features": [
+    "ville",
+    "neighbourhood_cleansed",
+    "property_type",
+    "room_type",
+    "mois_snapshot"
+  ],
+  "binary_features": [
+    "host_is_superhost",
+    "sdb_partagee",
+    "sans_avis",
+    "has_dryer",
+    "has_ac",
+    "has_dishwasher",
+    "has_pool",
+    "has_bathtub",
+    "has_workspace",
+    "has_balcony"
+  ],
+  "amenities": {
+    "has_dryer": "Sèche-linge dans le logement ou l’immeuble",
+    "has_ac": "Climatisation fixe ou mobile",
+    "has_dishwasher": "Lave-vaisselle",
+    "has_pool": "Accès à une piscine privée ou partagée",
+    "has_bathtub": "Baignoire",
+    "has_workspace": "Espace de travail dédié",
+    "has_balcony": "Terrasse ou balcon privé ou partagé"
+  },
+  "target": "price",
+  "price_transform": "log1p",
+  "inverse_transform": "expm1",
+  "prediction_unit": "EUR par nuit",
+  "selection_metric": "MAE",
+  "selection_split": "validation",
+  "best_model": "CatBoost",
+  "best_model_mae_validation": 84.0477286715316,
+  "training_complete": true,
+  "versions": {
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "joblib": "1.6.0"
+  }
+}

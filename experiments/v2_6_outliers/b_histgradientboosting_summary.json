@@ -1,0 +1,17 @@
+{
+  "Version": "V2.6 B",
+  "Model": "HistGradientBoosting",
+  "Seuil (€)": 2000.0,
+  "Entraînement": 122502,
+  "Observations": 26438,
+  "Training time (s)": 7.997832345005008,
+  "Prediction time (s)": 0.6226996119949035,
+  "params": {
+    "min_samples_leaf": 20,
+    "max_leaf_nodes": 127,
+    "max_iter": 600,
+    "learning_rate": 0.03,
+    "l2_regularization": 1
+  },
+  "file": "b_histgradientboosting.joblib"
+}

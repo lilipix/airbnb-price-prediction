@@ -1,0 +1,81 @@
+{
+  "experiment": "V2.6",
+  "reference": "V2.5",
+  "features_file": "features.json",
+  "features": [
+    "ville",
+    "neighbourhood_cleansed",
+    "property_type",
+    "room_type",
+    "latitude",
+    "longitude",
+    "accommodates",
+    "bathrooms",
+    "bedrooms",
+    "beds",
+    "minimum_nights",
+    "number_of_reviews",
+    "review_scores_rating",
+    "host_is_superhost",
+    "sdb_partagee",
+    "sans_avis",
+    "mois_snapshot",
+    "has_dryer",
+    "has_ac",
+    "has_dishwasher",
+    "has_pool",
+    "has_bathtub",
+    "has_workspace",
+    "has_balcony"
+  ],
+  "models": {
+    "a_catboost": "a_catboost.joblib",
+    "a_histgradientboosting": "a_histgradientboosting.joblib",
+    "b_catboost": "b_catboost.joblib",
+    "b_histgradientboosting": "b_histgradientboosting.joblib"
+  },
+  "training_complete": true,
+  "thresholds": [
+    {
+      "Version": "V2.6 A",
+      "Seuil (€)": 1401.9762,
+      "Avant": 123115,
+      "Conservées": 121883,
+      "Retirées": 1232,
+      "Retirées (%)": 1.0006904114039719
+    },
+    {
+      "Version": "V2.6 B",
+      "Seuil (€)": 2000.0,
+      "Avant": 123115,
+      "Conservées": 122502,
+      "Retirées": 613,
+      "Retirées (%)": 0.4979084595703205
+    }
+  ],
+  "training_quantiles": {
+    "V2.6 A": 0.99,
+    "V2.6 B": 0.995
+  },
+  "filter": "y_train <= threshold",
+  "target": "price",
+  "price_transform": "log1p",
+  "inverse_transform": "expm1",
+  "prediction_unit": "EUR par nuit",
+  "parameters_file": "best_params.json",
+  "selection_metric": "MAE",
+  "selection_split": "validation",
+  "validation_rows": 26438,
+  "best_available": {
+    "Model": "CatBoost",
+    "Version": "V2.5",
+    "MAE": 80.92768657426328
+  },
+  "versions": {
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "joblib": "1.6.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "Version": "V2.6 B",
+  "Model": "CatBoost",
+  "Seuil (€)": 2000.0,
+  "Entraînement": 122502,
+  "Observations": 26438,
+  "Training time (s)": 55.320068906992674,
+  "Prediction time (s)": 0.0432671380112879,
+  "params": {
+    "learning_rate": 0.1,
+    "l2_leaf_reg": 10,
+    "iterations": 1000,
+    "depth": 8
+  },
+  "file": "b_catboost.joblib"
+}

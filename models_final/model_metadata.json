@@ -1,0 +1,163 @@
+{
+  "default_model": "ensemble",
+  "selection_split": "validation",
+  "selection_metric": "MAE",
+  "choices": {
+    "ensemble": {
+      "label": "Ensemble CatBoost + HistGradientBoosting",
+      "model": "Ensemble V2.7",
+      "files": {
+        "catboost.joblib": 0.5,
+        "histgradientboosting.joblib": 0.5
+      }
+    },
+    "catboost": {
+      "label": "CatBoost",
+      "model": "CatBoost V2.5",
+      "files": {
+        "catboost.joblib": 1.0
+      }
+    },
+    "histgradientboosting": {
+      "label": "HistGradientBoosting",
+      "model": "HistGradientBoosting V2.5",
+      "files": {
+        "histgradientboosting.joblib": 1.0
+      }
+    },
+    "random_forest": {
+      "label": "Random Forest",
+      "model": "Random Forest V2.4",
+      "files": {
+        "random_forest.joblib": 1.0
+      }
+    }
+  },
+  "weights": {
+    "CatBoost": 0.5,
+    "HistGradientBoosting": 0.5
+  },
+  "features_file": "features.json",
+  "target": "price",
+  "unit": "EUR par nuit",
+  "output_transform": null,
+  "python": "3.10.12",
+  "versions": {
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "split": {
+    "group": "id",
+    "random_state": 42,
+    "ratios": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "validation": {
+    "Dummy V1": {
+      "Split": "validation",
+      "Observations": 26438,
+      "MAE": 155.92415765186473,
+      "RMSE": 446.8207783876788,
+      "R2": -0.04157927838990472,
+      "Prediction time (s)": 0.00022010700195096433
+    },
+    "CatBoost V1": {
+      "Split": "validation",
+      "Observations": 26438,
+      "MAE": 99.4060376914997,
+      "RMSE": 359.9677112653841,
+      "R2": 0.32399064938785127,
+      "Prediction time (s)": 0.026152395992539823
+    },
+    "Random Forest V2.4": {
+      "Split": "validation",
+      "Observations": 26438,
+      "MAE": 85.47545334417184,
+      "RMSE": 348.7530973423265,
+      "R2": 0.3654559788985531,
+      "Prediction time (s)": 0.08400054299272597
+    },
+    "CatBoost V2.5": {
+      "Split": "validation",
+      "Observations": 26438,
+      "MAE": 80.92768657426328,
+      "RMSE": 340.30745526671785,
+      "R2": 0.3958169508061016,
+      "Prediction time (s)": 0.04573406699637417
+    },
+    "HistGradientBoosting V2.5": {
+      "Split": "validation",
+      "Observations": 26438,
+      "MAE": 81.04044169198266,
+      "RMSE": 335.7932883243606,
+      "R2": 0.41173957479235745,
+      "Prediction time (s)": 0.7238708790100645
+    },
+    "Ensemble V2.7": {
+      "Split": "validation",
+      "Observations": 26438,
+      "MAE": 80.31534816584127,
+      "RMSE": 336.3549231470892,
+      "R2": 0.4097701260403087,
+      "Prediction time (s)": 0.7700832120171981
+    }
+  },
+  "test": {
+    "Dummy V1": {
+      "Split": "test",
+      "Observations": 26354,
+      "MAE": 158.20449457387872,
+      "RMSE": 562.8448165223906,
+      "R2": -0.026792682016822278,
+      "Prediction time (s)": 0.0002163800090784207
+    },
+    "CatBoost V1": {
+      "Split": "test",
+      "Observations": 26354,
+      "MAE": 104.56369205831012,
+      "RMSE": 525.2797422462587,
+      "R2": 0.1056927991431148,
+      "Prediction time (s)": 0.0253551190107828
+    },
+    "Random Forest V2.4": {
+      "Split": "test",
+      "Observations": 26354,
+      "MAE": 88.30558507718257,
+      "RMSE": 482.93884253246085,
+      "R2": 0.24405587373098303,
+      "Prediction time (s)": 0.08551185300166253
+    },
+    "CatBoost V2.5": {
+      "Split": "test",
+      "Observations": 26354,
+      "MAE": 83.77685868112246,
+      "RMSE": 482.858018827195,
+      "R2": 0.24430887923495248,
+      "Prediction time (s)": 0.042053509008837864
+    },
+    "HistGradientBoosting V2.5": {
+      "Split": "test",
+      "Observations": 26354,
+      "MAE": 83.53928466463164,
+      "RMSE": 475.7902192103443,
+      "R2": 0.2662697183121606,
+      "Prediction time (s)": 0.6021980689984048
+    },
+    "Ensemble V2.7": {
+      "Split": "test",
+      "Observations": 26354,
+      "MAE": 83.06578209374167,
+      "RMSE": 478.2035680414274,
+      "R2": 0.2588074464001452,
+      "Prediction time (s)": 0.6447786940116202
+    }
+  }
+}

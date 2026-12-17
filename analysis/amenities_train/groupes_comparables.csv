@@ -1,0 +1,14 @@
+variable,groupes,ecart_positif,mediane_ecarts_eur,logements_comparés
+has_ac,76,69,48.852,56999.0
+has_dishwasher,75,61,27.5,57479.0
+has_dryer,72,63,36.935,56827.0
+has_balcony,76,54,11.183,57352.0
+has_elevator,67,55,16.11,55792.0
+has_bathtub,78,63,19.083,57515.0
+has_workspace,95,68,10.84,58797.0
+has_pool,34,30,48.8,33348.0
+has_free_parking,57,16,-7.27,52688.0
+has_outdoor_dining,65,44,7.18,55736.0
+has_hot_tub,16,13,48.7,34780.0
+has_oven,81,58,11.25,57807.0
+has_self_checkin,85,37,-1.97,58109.0
