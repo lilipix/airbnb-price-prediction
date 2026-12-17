@@ -1,3 +1,18 @@
+# Données
 data/raw/
 data/airbnb_clean.csv
+data/airbnb_clean.csv.gz
+
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Modèles entraînés
+models/*.joblib
+
+# IDE
+.vscode/
