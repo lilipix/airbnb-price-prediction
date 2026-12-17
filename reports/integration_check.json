@@ -1,0 +1,6 @@
+{
+  "ensemble": 166.02988940574812,
+  "catboost": 167.44373238538162,
+  "histgradientboosting": 164.6160464261146,
+  "random_forest": 126.73921218476372
+}
