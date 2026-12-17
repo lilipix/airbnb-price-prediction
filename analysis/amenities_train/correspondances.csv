@@ -1,0 +1,382 @@
+variable,libelle
+has_ac,AC - split type ductless system
+has_ac,Air conditioning
+has_ac,Central air conditioning
+has_ac,Portable air conditioning
+has_dishwasher,Dishwasher
+has_dryer,Dryer
+has_dryer,Dryer – In building
+has_dryer,Dryer – In unit
+has_dryer,Free dryer
+has_dryer,Free dryer – In building
+has_dryer,Free dryer – In unit
+has_dryer,Paid dryer
+has_dryer,Paid dryer – In building
+has_dryer,Paid dryer – In unit
+has_balcony,Patio or balcony
+has_balcony,Private patio or balcony
+has_balcony,Shared patio or balcony
+has_elevator,Elevator
+has_bathtub,Bathtub
+has_workspace,Dedicated workspace
+has_pool,Indoor pool
+has_pool,Indoor pool - available all year
+has_pool,Outdoor pool
+has_pool,Outdoor pool - available all year
+has_pool,"Outdoor pool - available all year, heated"
+has_pool,"Outdoor pool - available all year, heated, sun loungers"
+has_pool,"Outdoor pool - available all year, sun loungers"
+has_pool,Outdoor pool - available seasonally
+has_pool,"Outdoor pool - available seasonally, open 24 hours, heated"
+has_pool,"Outdoor pool - available seasonally, open specific hours"
+has_pool,"Outdoor pool - available seasonally, open specific hours, heated"
+has_pool,"Outdoor pool - available seasonally, open specific hours, heated, infinity, lap pool, saltwater"
+has_pool,"Outdoor pool - available seasonally, open specific hours, sun loungers"
+has_pool,Pool
+has_pool,Pool - available all year
+has_pool,"Pool - available all year, heated"
+has_pool,Pool - available seasonally
+has_pool,"Pool - available seasonally, heated"
+has_pool,"Pool - available seasonally, open 24 hours"
+has_pool,"Pool - available seasonally, open 24 hours, heated"
+has_pool,Pool - heated
+has_pool,"Pool - open specific hours, saltwater"
+has_pool,Private indoor pool
+has_pool,Private indoor pool - available all year
+has_pool,"Private indoor pool - available all year, open 24 hours"
+has_pool,"Private indoor pool - available all year, open 24 hours, heated"
+has_pool,"Private indoor pool - available all year, open 24 hours, heated, pool cover"
+has_pool,"Private indoor pool - available all year, open 24 hours, heated, pool cover, pool toys"
+has_pool,"Private indoor pool - available all year, open 24 hours, heated, pool cover, pool toys, saltwater"
+has_pool,"Private indoor pool - available all year, open 24 hours, heated, pool toys"
+has_pool,"Private indoor pool - available all year, open 24 hours, heated, saltwater"
+has_pool,"Private indoor pool - available all year, open 24 hours, pool cover"
+has_pool,"Private indoor pool - available all year, open 24 hours, pool cover, pool toys, saltwater"
+has_pool,"Private indoor pool - available all year, open specific hours, heated"
+has_pool,"Private indoor pool - available all year, open specific hours, heated, lap pool"
+has_pool,"Private indoor pool - available all year, saltwater"
+has_pool,"Private indoor pool - available seasonally, heated, lap pool"
+has_pool,"Private indoor pool - available seasonally, heated, pool cover"
+has_pool,"Private indoor pool - available seasonally, heated, rooftop"
+has_pool,"Private indoor pool - available seasonally, open 24 hours"
+has_pool,"Private indoor pool - available seasonally, open 24 hours, heated"
+has_pool,"Private indoor pool - available seasonally, open 24 hours, heated, pool cover"
+has_pool,"Private indoor pool - available seasonally, open 24 hours, heated, pool cover, saltwater"
+has_pool,"Private indoor pool - available seasonally, open 24 hours, heated, pool toys, saltwater"
+has_pool,"Private indoor pool - available seasonally, open 24 hours, pool cover, pool toys"
+has_pool,"Private indoor pool - available seasonally, open 24 hours, pool cover, rooftop"
+has_pool,"Private indoor pool - available seasonally, open 24 hours, pool toys"
+has_pool,"Private indoor pool - available seasonally, open specific hours"
+has_pool,"Private indoor pool - available seasonally, open specific hours, heated"
+has_pool,"Private indoor pool - available seasonally, open specific hours, pool cover, saltwater"
+has_pool,"Private indoor pool - available seasonally, open specific hours, pool toys"
+has_pool,"Private indoor pool - available seasonally, open specific hours, saltwater"
+has_pool,Private indoor pool - heated
+has_pool,"Private indoor pool - open 24 hours, heated, pool toys"
+has_pool,"Private indoor pool - open 24 hours, pool cover, pool toys, rooftop, saltwater"
+has_pool,Private indoor pool - open specific hours
+has_pool,Private outdoor pool
+has_pool,Private outdoor pool - available all year
+has_pool,"Private outdoor pool - available all year, heated"
+has_pool,"Private outdoor pool - available all year, heated, pool cover"
+has_pool,"Private outdoor pool - available all year, heated, pool cover, pool toys"
+has_pool,"Private outdoor pool - available all year, heated, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - available all year, lap pool"
+has_pool,"Private outdoor pool - available all year, open 24 hours"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated, infinity, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated, lap pool"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated, lap pool, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated, pool cover"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated, pool cover, pool toys"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated, pool cover, saltwater"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated, pool toys"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated, pool toys, saltwater"
+has_pool,"Private outdoor pool - available all year, open 24 hours, heated, saltwater"
+has_pool,"Private outdoor pool - available all year, open 24 hours, infinity"
+has_pool,"Private outdoor pool - available all year, open 24 hours, lap pool, saltwater"
+has_pool,"Private outdoor pool - available all year, open 24 hours, pool cover"
+has_pool,"Private outdoor pool - available all year, open 24 hours, pool cover, pool toys"
+has_pool,"Private outdoor pool - available all year, open 24 hours, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - available all year, open 24 hours, pool cover, saltwater"
+has_pool,"Private outdoor pool - available all year, open 24 hours, pool toys"
+has_pool,"Private outdoor pool - available all year, open 24 hours, pool toys, saltwater"
+has_pool,"Private outdoor pool - available all year, open 24 hours, saltwater"
+has_pool,"Private outdoor pool - available all year, open specific hours"
+has_pool,"Private outdoor pool - available all year, open specific hours, pool cover"
+has_pool,"Private outdoor pool - available all year, open specific hours, pool cover, saltwater"
+has_pool,"Private outdoor pool - available all year, open specific hours, pool toys"
+has_pool,"Private outdoor pool - available all year, open specific hours, saltwater"
+has_pool,"Private outdoor pool - available all year, pool cover"
+has_pool,"Private outdoor pool - available all year, pool cover, pool toys"
+has_pool,"Private outdoor pool - available all year, pool cover, saltwater"
+has_pool,"Private outdoor pool - available all year, saltwater"
+has_pool,Private outdoor pool - available seasonally
+has_pool,"Private outdoor pool - available seasonally, heated"
+has_pool,"Private outdoor pool - available seasonally, heated, pool cover, pool toys"
+has_pool,"Private outdoor pool - available seasonally, heated, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - available seasonally, heated, pool toys"
+has_pool,"Private outdoor pool - available seasonally, heated, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, infinity"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, lap pool"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, lap pool, pool cover"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, lap pool, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, pool cover"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, pool cover, pool toys"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, pool cover, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, pool toys"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, pool toys, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, heated, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, infinity, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, lap pool"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, olympic-sized"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, pool cover"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, pool cover, pool toys"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, pool cover, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, pool toys"
+has_pool,"Private outdoor pool - available seasonally, open 24 hours, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open specific hours"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, heated"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, heated, infinity, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, heated, lap pool, pool cover"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, heated, lap pool, pool toys"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, heated, pool cover"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, heated, pool cover, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, heated, pool toys"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, heated, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, lap pool"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, pool cover"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, pool cover, pool toys"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, pool toys"
+has_pool,"Private outdoor pool - available seasonally, open specific hours, saltwater"
+has_pool,"Private outdoor pool - available seasonally, pool cover, pool toys"
+has_pool,"Private outdoor pool - available seasonally, pool cover, saltwater"
+has_pool,"Private outdoor pool - available seasonally, pool toys"
+has_pool,"Private outdoor pool - available seasonally, pool toys, saltwater"
+has_pool,"Private outdoor pool - available seasonally, saltwater"
+has_pool,Private outdoor pool - heated
+has_pool,"Private outdoor pool - heated, lap pool"
+has_pool,"Private outdoor pool - heated, lap pool, saltwater"
+has_pool,"Private outdoor pool - heated, pool cover"
+has_pool,"Private outdoor pool - heated, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - heated, saltwater"
+has_pool,Private outdoor pool - open 24 hours
+has_pool,"Private outdoor pool - open 24 hours, heated"
+has_pool,"Private outdoor pool - open 24 hours, heated, pool cover, pool toys"
+has_pool,"Private outdoor pool - open 24 hours, heated, saltwater"
+has_pool,"Private outdoor pool - open 24 hours, pool cover"
+has_pool,"Private outdoor pool - open 24 hours, pool cover, pool toys"
+has_pool,"Private outdoor pool - open 24 hours, pool cover, pool toys, saltwater"
+has_pool,"Private outdoor pool - open 24 hours, pool cover, saltwater"
+has_pool,"Private outdoor pool - open 24 hours, pool toys"
+has_pool,Private outdoor pool - pool cover
+has_pool,"Private outdoor pool - pool cover, pool toys, saltwater"
+has_pool,Private outdoor pool - pool toys
+has_pool,Private outdoor pool - saltwater
+has_pool,Private pool
+has_pool,Private pool - available all year
+has_pool,"Private pool - available all year, heated"
+has_pool,"Private pool - available all year, infinity"
+has_pool,"Private pool - available all year, open 24 hours"
+has_pool,"Private pool - available all year, open 24 hours, heated"
+has_pool,"Private pool - available all year, open 24 hours, heated, lap pool"
+has_pool,"Private pool - available all year, open 24 hours, heated, pool toys"
+has_pool,"Private pool - available all year, open specific hours"
+has_pool,"Private pool - available all year, open specific hours, heated, lap pool"
+has_pool,"Private pool - available all year, pool cover, pool toys, saltwater"
+has_pool,Private pool - available seasonally
+has_pool,"Private pool - available seasonally, heated"
+has_pool,"Private pool - available seasonally, heated, saltwater"
+has_pool,"Private pool - available seasonally, open 24 hours"
+has_pool,"Private pool - available seasonally, open 24 hours, heated"
+has_pool,"Private pool - available seasonally, open 24 hours, heated, pool cover"
+has_pool,"Private pool - available seasonally, open 24 hours, heated, saltwater"
+has_pool,"Private pool - available seasonally, open 24 hours, saltwater"
+has_pool,"Private pool - available seasonally, open specific hours"
+has_pool,"Private pool - available seasonally, open specific hours, heated, saltwater"
+has_pool,"Private pool - available seasonally, open specific hours, saltwater"
+has_pool,"Private pool - available seasonally, pool cover, saltwater"
+has_pool,"Private pool - available seasonally, saltwater"
+has_pool,Private pool - heated
+has_pool,"Private pool - heated, pool cover, saltwater"
+has_pool,"Private pool - heated, pool toys"
+has_pool,Private pool - open 24 hours
+has_pool,"Private pool - open 24 hours, heated, pool cover, saltwater"
+has_pool,Private pool - open specific hours
+has_pool,Private pool - pool cover
+has_pool,Private pool - pool toys
+has_pool,"Private pool - pool toys, water slide"
+has_pool,Private pool - saltwater
+has_pool,"Shared indoor pool - available all year, heated"
+has_pool,"Shared indoor pool - available all year, heated, lap pool, olympic-sized"
+has_pool,"Shared indoor pool - available all year, heated, pool toys, saltwater"
+has_pool,"Shared indoor pool - available all year, open 24 hours, heated, rooftop"
+has_pool,"Shared indoor pool - available all year, open 24 hours, heated, saltwater"
+has_pool,"Shared indoor pool - available all year, open specific hours"
+has_pool,"Shared indoor pool - available all year, open specific hours, heated"
+has_pool,"Shared indoor pool - available all year, open specific hours, heated, lap pool"
+has_pool,"Shared indoor pool - available all year, open specific hours, heated, lap pool, olympic-sized"
+has_pool,"Shared indoor pool - available all year, open specific hours, heated, olympic-sized"
+has_pool,"Shared indoor pool - available all year, open specific hours, heated, olympic-sized, pool cover"
+has_pool,"Shared indoor pool - available all year, open specific hours, heated, pool toys"
+has_pool,"Shared indoor pool - available all year, open specific hours, heated, rooftop"
+has_pool,"Shared indoor pool - available seasonally, open specific hours"
+has_pool,"Shared indoor pool - available seasonally, open specific hours, heated"
+has_pool,"Shared indoor pool - available seasonally, open specific hours, heated, lap pool"
+has_pool,"Shared indoor pool - available seasonally, open specific hours, heated, lap pool, olympic-sized"
+has_pool,"Shared indoor pool - available seasonally, open specific hours, heated, pool cover"
+has_pool,"Shared indoor pool - available seasonally, open specific hours, heated, saltwater"
+has_pool,"Shared indoor pool - available seasonally, open specific hours, pool cover"
+has_pool,"Shared indoor pool - available seasonally, open specific hours, rooftop, saltwater"
+has_pool,Shared indoor pool - open specific hours
+has_pool,"Shared indoor pool - open specific hours, heated, rooftop"
+has_pool,Shared outdoor pool
+has_pool,Shared outdoor pool - available all year
+has_pool,"Shared outdoor pool - available all year, heated"
+has_pool,"Shared outdoor pool - available all year, open 24 hours"
+has_pool,"Shared outdoor pool - available all year, open 24 hours, heated"
+has_pool,"Shared outdoor pool - available all year, open 24 hours, heated, pool toys, saltwater"
+has_pool,"Shared outdoor pool - available all year, open 24 hours, pool cover"
+has_pool,"Shared outdoor pool - available all year, open 24 hours, pool toys"
+has_pool,"Shared outdoor pool - available all year, open 24 hours, saltwater"
+has_pool,"Shared outdoor pool - available all year, open specific hours"
+has_pool,"Shared outdoor pool - available all year, open specific hours, heated"
+has_pool,"Shared outdoor pool - available all year, open specific hours, heated, lap pool"
+has_pool,"Shared outdoor pool - available all year, open specific hours, heated, lap pool, olympic-sized"
+has_pool,"Shared outdoor pool - available all year, open specific hours, lap pool"
+has_pool,"Shared outdoor pool - available all year, open specific hours, lap pool, olympic-sized"
+has_pool,"Shared outdoor pool - available all year, open specific hours, olympic-sized"
+has_pool,"Shared outdoor pool - available all year, open specific hours, saltwater"
+has_pool,"Shared outdoor pool - available all year, saltwater"
+has_pool,Shared outdoor pool - available seasonally
+has_pool,"Shared outdoor pool - available seasonally, heated"
+has_pool,"Shared outdoor pool - available seasonally, heated, pool cover"
+has_pool,"Shared outdoor pool - available seasonally, infinity"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, heated"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, heated, olympic-sized"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, heated, pool cover"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, heated, pool cover, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, heated, pool toys, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, heated, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, infinity"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, olympic-sized"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, pool cover, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, pool toys"
+has_pool,"Shared outdoor pool - available seasonally, open 24 hours, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, heated"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, heated, infinity, lap pool, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, heated, lap pool"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, heated, lap pool, pool cover"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, heated, lap pool, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, heated, olympic-sized"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, heated, pool cover"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, heated, pool cover, pool toys"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, heated, pool cover, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, heated, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, infinity"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, infinity, lap pool, olympic-sized"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, infinity, pool cover"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, lap pool, pool cover, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, pool cover"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, pool cover, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, pool toys"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, pool toys, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, open specific hours, saltwater"
+has_pool,"Shared outdoor pool - available seasonally, saltwater"
+has_pool,Shared outdoor pool - heated
+has_pool,"Shared outdoor pool - heated, lap pool, olympic-sized"
+has_pool,"Shared outdoor pool - heated, saltwater"
+has_pool,"Shared outdoor pool - infinity, saltwater"
+has_pool,Shared outdoor pool - open specific hours
+has_pool,"Shared outdoor pool - open specific hours, heated"
+has_pool,"Shared outdoor pool - open specific hours, heated, pool cover, pool toys, saltwater"
+has_pool,"Shared outdoor pool - open specific hours, infinity"
+has_pool,Shared outdoor pool - saltwater
+has_pool,Shared pool
+has_pool,Shared pool - available all year
+has_pool,"Shared pool - available all year, heated"
+has_pool,"Shared pool - available all year, open specific hours"
+has_pool,"Shared pool - available all year, open specific hours, heated"
+has_pool,"Shared pool - available all year, saltwater"
+has_pool,Shared pool - available seasonally
+has_pool,"Shared pool - available seasonally, open 24 hours"
+has_pool,"Shared pool - available seasonally, open specific hours"
+has_pool,"Shared pool - available seasonally, open specific hours, pool cover, saltwater"
+has_pool,"Shared pool - available seasonally, open specific hours, saltwater"
+has_pool,Shared pool - heated
+has_pool,"Shared pool - heated, pool toys, saltwater"
+has_pool,Shared pool - open specific hours
+has_pool,Shared pool - saltwater
+has_free_parking,Free carport on premises
+has_free_parking,Free carport on premises – 1 space
+has_free_parking,Free carport on premises – 2 spaces
+has_free_parking,Free carport on premises – 3 spaces
+has_free_parking,Free carport on premises – 4 spaces
+has_free_parking,Free carport on premises – 5 spaces
+has_free_parking,Free driveway parking on premises
+has_free_parking,Free driveway parking on premises – 1 space
+has_free_parking,Free driveway parking on premises – 10 spaces
+has_free_parking,Free driveway parking on premises – 100 spaces
+has_free_parking,Free driveway parking on premises – 15 spaces
+has_free_parking,Free driveway parking on premises – 2 spaces
+has_free_parking,Free driveway parking on premises – 20 spaces
+has_free_parking,Free driveway parking on premises – 22 spaces
+has_free_parking,Free driveway parking on premises – 3 spaces
+has_free_parking,Free driveway parking on premises – 4 spaces
+has_free_parking,Free driveway parking on premises – 40 spaces
+has_free_parking,Free driveway parking on premises – 5 spaces
+has_free_parking,Free driveway parking on premises – 50 spaces
+has_free_parking,Free driveway parking on premises – 6 spaces
+has_free_parking,Free driveway parking on premises – 8 spaces
+has_free_parking,Free parking garage on premises
+has_free_parking,Free parking garage on premises – 1 space
+has_free_parking,Free parking garage on premises – 12 spaces
+has_free_parking,Free parking garage on premises – 2 spaces
+has_free_parking,Free parking garage on premises – 4 spaces
+has_free_parking,Free parking on premises
+has_free_parking,Free parking on premises – 1 space
+has_free_parking,Free parking on premises – 10 spaces
+has_free_parking,Free parking on premises – 11 spaces
+has_free_parking,Free parking on premises – 15 spaces
+has_free_parking,Free parking on premises – 2 spaces
+has_free_parking,Free parking on premises – 20 spaces
+has_free_parking,Free parking on premises – 3 spaces
+has_free_parking,Free parking on premises – 4 spaces
+has_free_parking,Free parking on premises – 43 spaces
+has_free_parking,Free parking on premises – 5 spaces
+has_free_parking,Free parking on premises – 6 spaces
+has_free_parking,Free parking on premises – 8 spaces
+has_free_parking,Free residential garage on premises
+has_free_parking,Free residential garage on premises – 1 space
+has_free_parking,Free residential garage on premises – 2 spaces
+has_free_parking,Free residential garage on premises – 4 spaces
+has_outdoor_dining,Outdoor dining area
+has_hot_tub,Hot tub
+has_hot_tub,"Hot tub - available all year, open 24 hours"
+has_hot_tub,"Hot tub - available all year, open specific hours"
+has_hot_tub,Hot tub - available seasonally
+has_hot_tub,Private hot tub
+has_hot_tub,Private hot tub - available all year
+has_hot_tub,"Private hot tub - available all year, open 24 hours"
+has_hot_tub,"Private hot tub - available all year, open specific hours"
+has_hot_tub,Private hot tub - available seasonally
+has_hot_tub,"Private hot tub - available seasonally, open 24 hours"
+has_hot_tub,"Private hot tub - available seasonally, open specific hours"
+has_hot_tub,Private hot tub - open 24 hours
+has_hot_tub,Private hot tub - open specific hours
+has_hot_tub,Shared hot tub
+has_hot_tub,Shared hot tub - available all year
+has_hot_tub,"Shared hot tub - available all year, open 24 hours"
+has_hot_tub,"Shared hot tub - available all year, open specific hours"
+has_hot_tub,"Shared hot tub - available seasonally, open specific hours"
+has_hot_tub,Shared hot tub - open specific hours
+has_oven,Oven
+has_self_checkin,Self check-in

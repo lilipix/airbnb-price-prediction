@@ -1,0 +1,53 @@
+{
+  "experiment": "V2.3",
+  "models": {
+    "Ridge": "ridge.joblib",
+    "KNN": "knn.joblib",
+    "Random Forest": "random_forest.joblib",
+    "Gradient Boosting": "gradient_boosting.joblib",
+    "HistGradientBoosting": "histgradientboosting.joblib",
+    "CatBoost": "catboost.joblib"
+  },
+  "features": [
+    "ville",
+    "neighbourhood_cleansed",
+    "property_type",
+    "room_type",
+    "latitude",
+    "longitude",
+    "accommodates",
+    "bathrooms",
+    "bedrooms",
+    "beds",
+    "minimum_nights",
+    "number_of_reviews",
+    "review_scores_rating",
+    "host_is_superhost",
+    "sdb_partagee",
+    "sans_avis",
+    "mois_snapshot"
+  ],
+  "categorical_features": [
+    "ville",
+    "neighbourhood_cleansed",
+    "property_type",
+    "room_type",
+    "mois_snapshot"
+  ],
+  "target": "price",
+  "price_transform": "log1p",
+  "inverse_transform": "expm1",
+  "prediction_unit": "EUR par nuit",
+  "selection_split": "validation",
+  "selection_metric": "MAE",
+  "best_model": "CatBoost",
+  "best_model_mae_validation": 86.57908430999613,
+  "training_complete": true,
+  "versions": {
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "joblib": "1.6.0"
+  }
+}

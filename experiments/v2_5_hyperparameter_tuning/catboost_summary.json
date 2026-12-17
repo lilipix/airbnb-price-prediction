@@ -1,0 +1,20 @@
+{
+  "params": {
+    "learning_rate": 0.1,
+    "l2_leaf_reg": 10,
+    "iterations": 1000,
+    "depth": 8
+  },
+  "metrics": {
+    "Model": "CatBoost",
+    "MAE": 80.92768657426328,
+    "RMSE": 340.30745526671785,
+    "R2": 0.3958169508061016,
+    "Observations": 26438,
+    "CV MAE": 84.71009627258641,
+    "CV std": 4.624575828423174,
+    "Search time (s)": 842.7646685399959,
+    "Training time (s)": 57.53517413139343,
+    "Prediction time (s)": 0.042454861002624966
+  }
+}
