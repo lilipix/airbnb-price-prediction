@@ -11,8 +11,5 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Modèles entraînés
-models/*.joblib
-
 # IDE
 .vscode/

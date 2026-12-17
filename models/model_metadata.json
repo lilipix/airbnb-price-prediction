@@ -1,0 +1,24 @@
+{
+  "models": {
+    "DummyRegressor": "dummy.joblib",
+    "KNN": "knn.joblib",
+    "Ridge": "ridge.joblib",
+    "Random Forest": "random_forest.joblib",
+    "Gradient Boosting": "gradient_boosting.joblib",
+    "HistGradientBoosting": "hist_gradient_boosting.joblib",
+    "CatBoost": "catboost.joblib"
+  },
+  "best_model": "CatBoost",
+  "selection_metric": "MAE",
+  "selection_split": "validation",
+  "versions": {
+    "python": "3.10.12",
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "joblib": "1.6.0",
+    "matplotlib": "3.10.9"
+  }
+}
