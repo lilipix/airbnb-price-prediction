@@ -1,4 +1,5 @@
 import pandas as pd
+import plotly.graph_objects as go
 import streamlit as st
 
 from model_utils import (
@@ -63,8 +64,9 @@ with st.sidebar:
 # ---------------------------------------------------------------------------
 st.markdown(
     "<div class='main-header'>"
-    "<h1>Estimation du prix Airbnb</h1>"
-    "<p>Renseignez les caractéristiques du logement puis cliquez sur Estimer le prix.</p>"
+    "<span class='hero-pill'>Paris · Lyon · Bordeaux · Pays basque</span>"
+    "<h1>Combien vaut votre logement <span class='hero-accent'>la nuit</span> ?</h1>"
+    "<p>Décrivez-le, puis comparez-le aux annonces réelles de son quartier.</p>"
     "</div>",
     unsafe_allow_html=True,
 )
@@ -297,7 +299,7 @@ with col_result:
         f"<span class='est-badge'>{modele_aff}</span>"
         f"<span class='est-loc'>{quartier_aff} • {ville_aff}</span>"
         f"</div>"
-        f"<div class='est-price'>{prix_fmt}</div>"
+        f"<div class='est-price' style='--p:{prix_estime:.0f}' aria-label='{prix_fmt}'></div>"
         f"<div class='est-unit'>Estimation par nuit (EUR)</div>"
         f"{summary_chips}"
         f"</div>"
@@ -305,6 +307,36 @@ with col_result:
         f"</div>"
     )
     st.markdown(carte_html, unsafe_allow_html=True)
+
+    prix_secteur = None
+    if df is not None and {"ville", "neighbourhood_cleansed", "price"}.issubset(df.columns):
+        prix_secteur = df.loc[
+            (df["ville"] == etat["ville"]) & (df["neighbourhood_cleansed"] == quartier_aff), "price"
+        ].dropna()
+
+    if prix_secteur is not None and len(prix_secteur) >= 20:
+        part_moins_chers = float((prix_secteur < prix_estime).mean() * 100)
+        st.markdown(
+            f"<div class='verdict'>Votre logement serait plus cher que "
+            f"<strong>{part_moins_chers:.0f} %</strong> des annonces de {quartier_aff}.</div>",
+            unsafe_allow_html=True,
+        )
+        borne = float(prix_secteur.quantile(0.97))
+        fig = go.Figure(go.Histogram(x=prix_secteur[prix_secteur <= borne], nbinsx=30, marker_color="#FFB59A"))
+        fig.add_vline(x=prix_estime, line_width=3, line_color="#FF5E62", annotation_text="Vous")
+        fig.update_layout(
+            height=190,
+            margin=dict(l=0, r=0, t=10, b=0),
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            showlegend=False,
+            xaxis_title="Prix par nuit (€)",
+            yaxis_visible=False,
+        )
+        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+
+    coords = etat["entree"][["latitude", "longitude"]].iloc[:1]
+    st.map(coords, size=60, color="#FF5E62", height=200)
 
     if (
         etat["ville"] != ville
