@@ -1,4 +1,3 @@
-import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -9,14 +8,22 @@ from model_utils import (
     charger_meta_modeles,
     charger_schema_actif,
     construire_entree,
+    coordonnees_auto,
     obtenir_liste_modeles,
     predire_prix,
 )
-from schema import CENTRES_VILLES
+from schema import (
+    LABELS_CHAMPS,
+    TRADUCTION_COMMODITES,
+    TRADUCTION_MODELES,
+    TRADUCTION_MOIS_SNAPSHOT,
+    TRADUCTION_ROOM_TYPE,
+    TRADUCTION_VILLE,
+    traduire_property_type,
+)
 
 st.set_page_config(
-    page_title="Airbnb Price Estimator",
-    page_icon="🏠",
+    page_title="Estimation de prix Airbnb",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -27,260 +34,298 @@ schema = charger_schema_actif()
 meta_modeles = charger_meta_modeles()
 modeles_disponibles = obtenir_liste_modeles(meta_modeles)
 df = charger_donnees()
-
 ranges = schema["numeric_ranges"]
-amenities_dict = schema.get("amenities", {})
-amenity_labels = {
-    code: f"{code} — {desc}" for code, desc in amenities_dict.items()
-}
-label_to_amenity = {v: k for k, v in amenity_labels.items()}
 
 # ---------------------------------------------------------------------------
-# Barre latérale : choix du modèle & repères
+# Barre latérale
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("## Modèle de prédiction")
+    st.markdown("### Modèle")
     modele_choisi_nom = st.selectbox(
-        "Sélectionnez un modèle :",
+        "Choix du modèle",
         options=modeles_disponibles,
         index=0,
-        help="L'ensemble est le modèle par défaut (MAE test : 83,07 €).",
+        format_func=lambda m: TRADUCTION_MODELES.get(m, m),
     )
-    st.caption(METRIQUES_MODELES.get(modele_choisi_nom, f"Modèle : {modele_choisi_nom}"))
+    st.caption(METRIQUES_MODELES.get(modele_choisi_nom, ""))
 
     st.divider()
-    st.markdown("### Périmètre du modèle")
-    st.caption(f"**{len(schema['features'])}** features exactes")
-    st.caption(f"**{len(schema['categories']['ville'])}** zones : {', '.join(schema['categories']['ville'])}")
+    st.markdown("### Périmètre")
+    zones_aff = [TRADUCTION_VILLE.get(v, v) for v in schema["categories"]["ville"]]
+    st.caption(f"Zones couvertes : {', '.join(zones_aff)}")
     if df is not None and "price" in df.columns:
         med_glob = df["price"].median()
         if pd.notna(med_glob):
-            st.caption(f"Médiane observée : **{med_glob:,.0f} € / nuit**".replace(",", " "))
-
-    st.divider()
-    st.caption("Modèle actif : **" + modele_choisi_nom + "**")
+            st.caption(f"Médiane globale : **{med_glob:,.0f} € / nuit**".replace(",", " "))
 
 # ---------------------------------------------------------------------------
-# En-tête principal
+# En-tête
 # ---------------------------------------------------------------------------
 st.markdown(
     "<div class='main-header'>"
-    "<h1>🏠 Estimation du prix Airbnb</h1>"
-    "<p>Renseignez les 24 caractéristiques du logement pour estimer le prix en EUR par nuit.</p>"
+    "<h1>Estimation du prix Airbnb</h1>"
+    "<p>Renseignez les caractéristiques du logement puis cliquez sur Estimer le prix.</p>"
     "</div>",
     unsafe_allow_html=True,
 )
 
 # ---------------------------------------------------------------------------
-# Formulaire en 4 onglets
+# Disposition : Formulaire empilé à gauche | Résultat sticky à droite
 # ---------------------------------------------------------------------------
-col_form, col_result = st.columns([1.35, 1], gap="large")
+col_form, col_result = st.columns([1.45, 1], gap="large")
 
 with col_form:
-    st.subheader("Caractéristiques du logement")
-    tab_loc, tab_cap, tab_avis, tab_commod = st.tabs(
-        ["📍 Localisation & type", "🛏️ Capacité & séjour", "⭐ Avis & hôte", "🛎️ Commodités"]
-    )
-
-    with tab_loc:
+    # Bloc 1 : Localisation & type
+    with st.container(border=True):
+        st.markdown("<div class='section-title'>1. Localisation & type de bien</div>", unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         with c1:
-            ville = st.selectbox("ville", schema["categories"]["ville"], index=2)
-            room_type = st.selectbox("room_type", schema["categories"]["room_type"], index=0)
-            mois_snapshot = st.selectbox(
-                "mois_snapshot",
-                schema["categories"].get("mois_snapshot", ["3", "6", "9"]),
-                index=1,
-                help=schema.get("descriptions", {}).get("mois_snapshot", ""),
+            villes_dispos = schema["categories"]["ville"]
+            default_v_idx = villes_dispos.index("paris") if "paris" in villes_dispos else 0
+            ville = st.selectbox(
+                LABELS_CHAMPS["ville"],
+                options=villes_dispos,
+                index=default_v_idx,
+                format_func=lambda v: TRADUCTION_VILLE.get(v, v),
+            )
+            room_type = st.selectbox(
+                LABELS_CHAMPS["room_type"],
+                options=schema["categories"]["room_type"],
+                index=0,
+                format_func=lambda r: TRADUCTION_ROOM_TYPE.get(r, r),
             )
         with c2:
             quartiers_dispos = schema["neighbourhoods_by_city"].get(ville, [])
             default_q_idx = quartiers_dispos.index("Luxembourg") if "Luxembourg" in quartiers_dispos else 0
-            quartier = st.selectbox("neighbourhood_cleansed", quartiers_dispos, index=default_q_idx)
-
+            quartier = st.selectbox(
+                LABELS_CHAMPS["neighbourhood_cleansed"],
+                options=quartiers_dispos,
+                index=default_q_idx,
+            )
             prop_list = schema["categories"]["property_type"]
             default_p_idx = prop_list.index("Entire rental unit") if "Entire rental unit" in prop_list else 0
-            property_type = st.selectbox("property_type", prop_list, index=default_p_idx)
-
-        lat_init, lon_init = CENTRES_VILLES.get(ville, (ranges["latitude"]["median"], ranges["longitude"]["median"]))
-        if df is not None and {"ville", "neighbourhood_cleansed", "latitude", "longitude"}.issubset(df.columns):
-            sub_q = df[(df["ville"] == ville) & (df["neighbourhood_cleansed"] == quartier)]
-            if not sub_q.empty and sub_q["latitude"].notna().any() and sub_q["longitude"].notna().any():
-                lat_init = float(sub_q["latitude"].median())
-                lon_init = float(sub_q["longitude"].median())
-
-        lat_init = float(np.clip(lat_init, ranges["latitude"]["min"], ranges["latitude"]["max"]))
-        lon_init = float(np.clip(lon_init, ranges["longitude"]["min"], ranges["longitude"]["max"]))
-
-        g1, g2 = st.columns(2)
-        with g1:
-            latitude = st.number_input(
-                "latitude",
-                min_value=float(ranges["latitude"]["min"]),
-                max_value=float(ranges["latitude"]["max"]),
-                value=lat_init,
-                format="%.6f",
-            )
-        with g2:
-            longitude = st.number_input(
-                "longitude",
-                min_value=float(ranges["longitude"]["min"]),
-                max_value=float(ranges["longitude"]["max"]),
-                value=lon_init,
-                format="%.6f",
+            property_type = st.selectbox(
+                LABELS_CHAMPS["property_type"],
+                options=prop_list,
+                index=default_p_idx,
+                format_func=traduire_property_type,
             )
 
-    with tab_cap:
+        mois_snapshot = st.selectbox(
+            LABELS_CHAMPS["mois_snapshot"],
+            options=schema["categories"].get("mois_snapshot", ["3", "6", "9"]),
+            index=1,
+            format_func=lambda m: TRADUCTION_MOIS_SNAPSHOT.get(m, m),
+            help="Mois d'observation de référence (sans impact sur la date de votre séjour).",
+        )
+        latitude, longitude = coordonnees_auto(df, ville, quartier, ranges)
+
+    # Bloc 2 : Capacité & séjour
+    with st.container(border=True):
+        st.markdown("<div class='section-title'>2. Capacité & séjour</div>", unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         with c1:
             accommodates = st.slider(
-                "accommodates (voyageurs)",
+                LABELS_CHAMPS["accommodates"],
                 min_value=int(ranges["accommodates"]["min"]),
                 max_value=int(ranges["accommodates"]["max"]),
                 value=int(ranges["accommodates"]["median"]),
             )
-            bedrooms = st.number_input(
-                "bedrooms (chambres)",
-                min_value=float(ranges["bedrooms"]["min"]),
-                max_value=float(ranges["bedrooms"]["max"]),
-                value=float(ranges["bedrooms"]["median"]),
-                step=1.0,
+            bedrooms = st.slider(
+                LABELS_CHAMPS["bedrooms"],
+                min_value=int(ranges["bedrooms"]["min"]),
+                max_value=min(10, int(ranges["bedrooms"]["max"])),
+                value=int(ranges["bedrooms"]["median"]),
             )
-            beds = st.number_input(
-                "beds (lits)",
-                min_value=float(ranges["beds"]["min"]),
-                max_value=float(ranges["beds"]["max"]),
-                value=float(ranges["beds"]["median"]),
-                step=1.0,
+            beds = st.slider(
+                LABELS_CHAMPS["beds"],
+                min_value=int(ranges["beds"]["min"]),
+                max_value=min(16, int(ranges["beds"]["max"])),
+                value=int(ranges["beds"]["median"]),
             )
         with c2:
-            bathrooms = st.number_input(
-                "bathrooms (salles de bain)",
+            bathrooms = st.slider(
+                LABELS_CHAMPS["bathrooms"],
                 min_value=float(ranges["bathrooms"]["min"]),
-                max_value=float(ranges["bathrooms"]["max"]),
+                max_value=min(6.0, float(ranges["bathrooms"]["max"])),
                 value=float(ranges["bathrooms"]["median"]),
                 step=0.5,
             )
             minimum_nights = st.number_input(
-                "minimum_nights (nuits min.)",
+                LABELS_CHAMPS["minimum_nights"],
                 min_value=float(ranges["minimum_nights"]["min"]),
                 max_value=float(ranges["minimum_nights"]["max"]),
                 value=float(ranges["minimum_nights"]["median"]),
                 step=1.0,
             )
-            sdb_partagee = st.toggle("sdb_partagee (salle de bain partagée)", value=False)
+            sdb_partagee = st.toggle(LABELS_CHAMPS["sdb_partagee"], value=False)
 
-    with tab_avis:
+    # Bloc 3 : Avis & hôte
+    with st.container(border=True):
+        st.markdown("<div class='section-title'>3. Avis & profil de l'hôte</div>", unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         with c1:
             number_of_reviews = st.number_input(
-                "number_of_reviews",
+                LABELS_CHAMPS["number_of_reviews"],
                 min_value=int(ranges["number_of_reviews"]["min"]),
                 max_value=int(ranges["number_of_reviews"]["max"]),
                 value=int(ranges["number_of_reviews"]["median"]),
                 step=1,
             )
-            sans_avis = st.toggle("sans_avis", value=(number_of_reviews == 0))
+            sans_avis = st.toggle(LABELS_CHAMPS["sans_avis"], value=(number_of_reviews == 0))
         with c2:
             review_scores_rating = st.slider(
-                "review_scores_rating",
+                LABELS_CHAMPS["review_scores_rating"],
                 min_value=float(ranges["review_scores_rating"]["min"]),
                 max_value=float(ranges["review_scores_rating"]["max"]),
                 value=float(ranges["review_scores_rating"]["median"]),
                 step=0.05,
             )
-            host_is_superhost = st.toggle("host_is_superhost", value=False)
+            host_is_superhost = st.toggle(LABELS_CHAMPS["host_is_superhost"], value=False)
 
-    with tab_commod:
-        commodites_labels_choisis = st.multiselect(
-            "Commodités disponibles dans le logement",
-            options=list(amenity_labels.values()),
-            default=[],
-            placeholder="Choisissez une ou plusieurs commodités...",
-        )
-        commodites_selectionnees = [
-            label_to_amenity[lbl] for lbl in commodites_labels_choisis if lbl in label_to_amenity
-        ]
+    # Bloc 4 : Équipements en grille
+    with st.container(border=True):
+        st.markdown("<div class='section-title'>4. Équipements inclus</div>", unsafe_allow_html=True)
+        amenities_codes = list(schema.get("amenities", {}).keys())
+        commodites_selectionnees = []
+        cols_eq = st.columns(3)
+        for idx, code in enumerate(amenities_codes):
+            label_eq = TRADUCTION_COMMODITES.get(code, code)
+            with cols_eq[idx % 3]:
+                if st.checkbox(label_eq, value=False, key=f"eq_{code}"):
+                    commodites_selectionnees.append(code)
 
     st.write("")
-    estimer = st.button("Estimer le prix", type="primary")
+    estimer = st.button("Estimer le prix", type="primary", use_container_width=True)
 
 # ---------------------------------------------------------------------------
-# Prédiction & affichage du résultat
+# Préparation de l'entrée & calcul uniquement au clic (ou premier chargement)
 # ---------------------------------------------------------------------------
+ligne_entree = construire_entree(
+    {
+        "ville": ville,
+        "neighbourhood_cleansed": quartier,
+        "property_type": property_type,
+        "room_type": room_type,
+        "latitude": latitude,
+        "longitude": longitude,
+        "accommodates": accommodates,
+        "bathrooms": bathrooms,
+        "bedrooms": bedrooms,
+        "beds": beds,
+        "minimum_nights": minimum_nights,
+        "number_of_reviews": number_of_reviews,
+        "review_scores_rating": review_scores_rating,
+        "host_is_superhost": host_is_superhost,
+        "sdb_partagee": sdb_partagee,
+        "sans_avis": sans_avis,
+        "mois_snapshot": mois_snapshot,
+        "commodites": commodites_selectionnees,
+    },
+    schema=schema,
+)
+
+if estimer or "estimation_etat" not in st.session_state:
+    try:
+        prix_estime = predire_prix(ligne_entree, modele_choisi_nom)
+    except Exception as exc:
+        st.error(f"Erreur lors de la prédiction : {exc}")
+        st.stop()
+
+    st.session_state["estimation_etat"] = {
+        "prix": prix_estime,
+        "modele": modele_choisi_nom,
+        "ville": ville,
+        "quartier": quartier,
+        "room_type": room_type,
+        "accommodates": accommodates,
+        "bedrooms": bedrooms,
+        "bathrooms": bathrooms,
+        "commodites": list(commodites_selectionnees),
+        "entree": ligne_entree.copy(),
+    }
+
+etat = st.session_state["estimation_etat"]
+prix_estime = etat["prix"]
+modele_aff = TRADUCTION_MODELES.get(etat["modele"], etat["modele"])
+ville_aff = TRADUCTION_VILLE.get(etat["ville"], etat["ville"])
+quartier_aff = etat["quartier"]
+
 with col_result:
-    st.subheader("Résultat de l'estimation")
+    prix_fmt = f"{prix_estime:,.0f} €".replace(",", " ")
 
-    if estimer:
-        ligne_entree = construire_entree(
-            {
-                "ville": ville,
-                "neighbourhood_cleansed": quartier,
-                "property_type": property_type,
-                "room_type": room_type,
-                "latitude": latitude,
-                "longitude": longitude,
-                "accommodates": accommodates,
-                "bathrooms": bathrooms,
-                "bedrooms": bedrooms,
-                "beds": beds,
-                "minimum_nights": minimum_nights,
-                "number_of_reviews": number_of_reviews,
-                "review_scores_rating": review_scores_rating,
-                "host_is_superhost": host_is_superhost,
-                "sdb_partagee": sdb_partagee,
-                "sans_avis": sans_avis,
-                "mois_snapshot": mois_snapshot,
-                "commodites": commodites_selectionnees,
-            },
-            schema=schema,
-        )
+    median_html = ""
+    if df is not None and {"ville", "neighbourhood_cleansed", "price"}.issubset(df.columns):
+        sub_q = df[
+            (df["ville"] == etat["ville"]) & (df["neighbourhood_cleansed"] == quartier_aff)
+        ]
+        if not sub_q.empty and sub_q["price"].notna().any():
+            med_q = float(sub_q["price"].median())
+            q25 = float(sub_q["price"].quantile(0.25))
+            q75 = float(sub_q["price"].quantile(0.75))
+            ecart = prix_estime - med_q
+            med_fmt = f"{med_q:,.0f} € / nuit".replace(",", " ")
+            ecart_fmt = f"{ecart:+.0f} € vs médiane".replace(",", " ")
+            delta_cls = "med-delta-pos" if ecart >= 0 else "med-delta-neg"
+            ratio = max(10.0, min(100.0, (prix_estime / max(med_q * 2.0, 1.0)) * 100.0))
 
-        try:
-            prix_estime = predire_prix(ligne_entree, modele_choisi_nom)
-        except Exception as exc:
-            st.error(f"Erreur lors de la prédiction : {exc}")
-            st.stop()
+            median_html = (
+                f"<div class='med-footer'>"
+                f"<div class='med-row'>"
+                f"<div><div class='med-label'>Médiane du secteur — {quartier_aff}</div>"
+                f"<div class='med-price'>{med_fmt}</div></div>"
+                f"<span class='{delta_cls}'>{ecart_fmt}</span>"
+                f"</div>"
+                f"<div class='med-bar-track'><div class='med-bar-fill' style='width:{ratio:.0f}%;'></div></div>"
+                f"<div class='med-range'>Fourchette habituelle (25% – 75%) : <strong>{q25:,.0f} € – {q75:,.0f} €</strong></div>"
+                f"</div>"
+            ).replace(",", " ")
 
-        prix_fmt = f"{prix_estime:,.0f} €".replace(",", " ")
+    summary_chips = (
+        f"<div class='chips-row'>"
+        f"<span class='chip'>{etat['accommodates']} voy.</span>"
+        f"<span class='chip'>{etat['bedrooms']} ch.</span>"
+        f"<span class='chip'>{etat['bathrooms']:g} sdb</span>"
+        f"<span class='chip'>{TRADUCTION_ROOM_TYPE.get(etat['room_type'], etat['room_type'])}</span>"
+        f"</div>"
+    )
 
-        median_html = ""
-        if df is not None and {"ville", "neighbourhood_cleansed", "price"}.issubset(df.columns):
-            sub_q = df[(df["ville"] == ville) & (df["neighbourhood_cleansed"] == quartier)]
-            if not sub_q.empty and sub_q["price"].notna().any():
-                med_q = float(sub_q["price"].median())
-                ecart = prix_estime - med_q
-                med_fmt = f"{med_q:,.0f} € / nuit".replace(",", " ")
-                ecart_fmt = f"{ecart:+.0f} € vs médiane".replace(",", " ")
-                delta_cls = "med-delta-pos" if ecart >= 0 else "med-delta-neg"
-                median_html = (
-                    f"<div class='med-row'>"
-                    f"<div><div class='med-label'>Médiane à {quartier}</div>"
-                    f"<div class='med-price'>{med_fmt}</div></div>"
-                    f"<span class='{delta_cls}'>{ecart_fmt}</span>"
-                    f"</div>"
-                )
+    carte_html = (
+        f"<div class='est-card'>"
+        f"<div class='est-hero'>"
+        f"<div class='est-top'>"
+        f"<span class='est-badge'>{modele_aff}</span>"
+        f"<span class='est-loc'>{quartier_aff} • {ville_aff}</span>"
+        f"</div>"
+        f"<div class='est-price'>{prix_fmt}</div>"
+        f"<div class='est-unit'>Estimation par nuit (EUR)</div>"
+        f"{summary_chips}"
+        f"</div>"
+        f"{median_html}"
+        f"</div>"
+    )
+    st.markdown(carte_html, unsafe_allow_html=True)
 
-        carte_html = (
-            f"<div class='est-card'>"
-            f"<div class='est-top'>"
-            f"<span class='est-badge'>{modele_choisi_nom}</span>"
-            f"<span class='est-loc'>{quartier} • {ville}</span>"
-            f"</div>"
-            f"<div class='est-price'>{prix_fmt}</div>"
-            f"<div class='est-unit'>Estimation par nuit (EUR)</div>"
-            f"{median_html}"
-            f"</div>"
-        )
-        st.markdown(carte_html, unsafe_allow_html=True)
+    if (
+        etat["ville"] != ville
+        or etat["quartier"] != quartier
+        or etat["modele"] != modele_choisi_nom
+        or etat["accommodates"] != accommodates
+        or etat["bedrooms"] != bedrooms
+        or etat["bathrooms"] != bathrooms
+        or etat["room_type"] != room_type
+        or etat["commodites"] != commodites_selectionnees
+    ):
+        st.caption("Des modifications sont en attente : cliquez sur **Estimer le prix** pour actualiser.")
 
-        with st.expander("Commodités sélectionnées & 24 features envoyées"):
-            if commodites_selectionnees:
-                st.write("**Commodités actives** :", ", ".join(commodites_selectionnees))
-            else:
-                st.write("**Commodités actives** : aucune sélectionnée")
-            st.dataframe(ligne_entree, use_container_width=True, hide_index=True)
+# ---------------------------------------------------------------------------
+# Détails en pleine largeur (hors colonne sticky)
+# ---------------------------------------------------------------------------
+with st.expander("Détail des équipements et variables envoyées"):
+    commodites_aff = etat["commodites"]
+    if commodites_aff:
+        noms_eq = [TRADUCTION_COMMODITES.get(c, c) for c in commodites_aff]
+        st.write("**Équipements actifs** :", ", ".join(noms_eq))
     else:
-        st.info(
-            "Renseignez les champs dans les onglets à gauche, puis cliquez sur **Estimer le prix**."
-        )
+        st.write("**Équipements actifs** : aucun")
+    st.dataframe(etat["entree"], use_container_width=True, hide_index=True)

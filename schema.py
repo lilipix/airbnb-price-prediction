@@ -8,11 +8,49 @@ CENTRES_VILLES = {
     "pays-basque": (43.4832, -1.5586),
 }
 
+AMENITIES = {
+    "has_dryer": "Sèche-linge",
+    "has_ac": "Climatisation",
+    "has_dishwasher": "Lave-vaisselle",
+    "has_pool": "Piscine",
+    "has_bathtub": "Baignoire",
+    "has_workspace": "Espace de travail",
+    "has_balcony": "Balcon ou terrasse",
+}
+
+BINARY_FEATURES = [
+    "host_is_superhost",
+    "sdb_partagee",
+    "sans_avis",
+    *AMENITIES.keys(),
+]
+
+FEATURES = [
+    "ville",
+    "neighbourhood_cleansed",
+    "property_type",
+    "room_type",
+    "latitude",
+    "longitude",
+    "accommodates",
+    "bathrooms",
+    "bedrooms",
+    "beds",
+    "minimum_nights",
+    "number_of_reviews",
+    "review_scores_rating",
+    "host_is_superhost",
+    "sdb_partagee",
+    "sans_avis",
+    "mois_snapshot",
+    *AMENITIES.keys(),
+]
+
 DTYPES = {
-    "ville": "object",
-    "neighbourhood_cleansed": "object",
-    "property_type": "object",
-    "room_type": "object",
+    "ville": "string",
+    "neighbourhood_cleansed": "string",
+    "property_type": "string",
+    "room_type": "string",
     "latitude": "float64",
     "longitude": "float64",
     "accommodates": "int64",
@@ -26,245 +64,210 @@ DTYPES = {
     "sdb_partagee": "int64",
     "sans_avis": "int64",
     "mois_snapshot": "string",
-    "has_dryer": "int64",
-    "has_ac": "int64",
-    "has_dishwasher": "int64",
-    "has_pool": "int64",
-    "has_bathtub": "int64",
-    "has_workspace": "int64",
-    "has_balcony": "int64",
+    **{k: "int64" for k in AMENITIES},
+}
+
+DEFAULT_NUMERIC_RANGES = {
+    "latitude": {"min": 43.2, "max": 49.0, "median": 48.8566},
+    "longitude": {"min": -2.0, "max": 5.2, "median": 2.3522},
+    "accommodates": {"min": 1, "max": 16, "median": 4},
+    "bathrooms": {"min": 0.0, "max": 10.0, "median": 1.0},
+    "bedrooms": {"min": 0.0, "max": 10.0, "median": 1.0},
+    "beds": {"min": 0.0, "max": 16.0, "median": 2.0},
+    "minimum_nights": {"min": 1.0, "max": 365.0, "median": 2.0},
+    "number_of_reviews": {"min": 0, "max": 1000, "median": 15},
+    "review_scores_rating": {"min": 1.0, "max": 5.0, "median": 4.8},
+}
+
+DEFAULT_CATEGORIES = {
+    "ville": ["bordeaux", "lyon", "paris", "pays-basque"],
+    "room_type": ["Entire home/apt", "Private room", "Shared room", "Hotel room"],
+    "property_type": [
+        "Entire rental unit",
+        "Entire home",
+        "Entire condo",
+        "Entire loft",
+        "Private room in rental unit",
+        "Private room in home",
+    ],
+    "mois_snapshot": ["3", "6", "9"],
+}
+
+DEFAULT_NEIGHBOURHOODS_BY_CITY = {
+    "paris": ["Luxembourg", "Louvre", "Opéra", "Popincourt", "Buttes-Montmartre"],
+    "lyon": ["1er arrondissement", "2e arrondissement", "3e arrondissement", "5e arrondissement"],
+    "bordeaux": ["Centre", "Chartrons", "Saint-Michel", "Victoire"],
+    "pays-basque": ["Biarritz", "Bayonne", "Saint-Jean-de-Luz", "Anglet"],
 }
 
 SCHEMA = {
-    "features": [
-        "ville",
-        "neighbourhood_cleansed",
-        "property_type",
-        "room_type",
-        "latitude",
-        "longitude",
-        "accommodates",
-        "bathrooms",
-        "bedrooms",
-        "beds",
-        "minimum_nights",
-        "number_of_reviews",
-        "review_scores_rating",
-        "host_is_superhost",
-        "sdb_partagee",
-        "sans_avis",
-        "mois_snapshot",
-        "has_dryer",
-        "has_ac",
-        "has_dishwasher",
-        "has_pool",
-        "has_bathtub",
-        "has_workspace",
-        "has_balcony",
-    ],
+    "features": FEATURES,
     "dtypes": DTYPES,
-    "categorical_features": [
-        "ville",
-        "neighbourhood_cleansed",
-        "property_type",
-        "room_type",
-        "mois_snapshot",
-    ],
-    "numerical_features": [
-        "latitude",
-        "longitude",
-        "accommodates",
-        "bathrooms",
-        "bedrooms",
-        "beds",
-        "minimum_nights",
-        "number_of_reviews",
-        "review_scores_rating",
-    ],
-    "binary_features": [
-        "host_is_superhost",
-        "sdb_partagee",
-        "sans_avis",
-        "has_dryer",
-        "has_ac",
-        "has_dishwasher",
-        "has_pool",
-        "has_bathtub",
-        "has_workspace",
-        "has_balcony",
-    ],
-    "binary_values": [0, 1],
-    "missing_value": "np.nan",
-    "categories": {
-        "ville": ["bordeaux", "lyon", "paris", "pays-basque"],
-        "room_type": ["Entire home/apt", "Hotel room", "Private room", "Shared room"],
-        "mois_snapshot": ["3", "6", "9"],
-        "property_type": [
-            "Barn", "Boat", "Camper/RV", "Campsite", "Casa particular", "Castle",
-            "Dome", "Earthen home", "Entire bed and breakfast", "Entire bungalow",
-            "Entire cabin", "Entire chalet", "Entire condo", "Entire cottage",
-            "Entire guest suite", "Entire guesthouse", "Entire home", "Entire home/apt",
-            "Entire loft", "Entire place", "Entire rental unit", "Entire serviced apartment",
-            "Entire townhouse", "Entire vacation home", "Entire villa", "Farm stay",
-            "Holiday park", "Houseboat", "Lighthouse", "Private room",
-            "Private room in bed and breakfast", "Private room in boat",
-            "Private room in bungalow", "Private room in cabin",
-            "Private room in casa particular", "Private room in castle",
-            "Private room in cave", "Private room in chalet", "Private room in condo",
-            "Private room in farm stay", "Private room in guest suite",
-            "Private room in guesthouse", "Private room in home", "Private room in hostel",
-            "Private room in houseboat", "Private room in loft",
-            "Private room in nature lodge", "Private room in rental unit",
-            "Private room in resort", "Private room in serviced apartment",
-            "Private room in shipping container", "Private room in tent",
-            "Private room in tiny home", "Private room in tipi",
-            "Private room in townhouse", "Private room in treehouse",
-            "Private room in vacation home", "Private room in villa",
-            "Religious building", "Room in aparthotel", "Room in bed and breakfast",
-            "Room in boutique hotel", "Room in hotel", "Room in serviced apartment",
-            "Shared room in bed and breakfast", "Shared room in boutique hotel",
-            "Shared room in condo", "Shared room in guesthouse", "Shared room in home",
-            "Shared room in hostel", "Shared room in hotel", "Shared room in loft",
-            "Shared room in rental unit", "Shared room in resort",
-            "Shared room in serviced apartment", "Shared room in tent",
-            "Shared room in tiny home", "Shared room in townhouse", "Shepherd’s hut",
-            "Shipping container", "Tent", "Tiny home", "Tower", "Treehouse", "Yurt",
-        ],
-    },
-    "neighbourhoods_by_city": {
-        "bordeaux": [
-            "3M-Bourgailh", "Ambars-et-Lagrave", "Ambs", "Arago-La Chataigneraie",
-            "Arlac", "Artigues-Prs-Bordeaux", "Bassens", "Beaudsert", "Beutre",
-            "Bgles", "Blanquefort", "Bordeaux Maritime", "Bordeaux Sud", "Bouliac",
-            "Bourran", "Brivazac-Candau", "Bruges", "Cap de Bos", "Capeyron",
-            "Carbon-Blanc", "Casino", "Caudran", "Centre ville (Bordeaux)",
-            "Centre ville (Merignac)", "Chartrons - Grand Parc - Jardin Public",
-            "Chemin Long", "Chiquet-Fontaudin", "Eysines", "Floirac",
-            "France Alouette", "Gambetta-Mairie-Lissandre", "Gradignan",
-            "La Bastide", "La Glacire", "La Paillre-Compostelle", "Le Bourg",
-            "Le Bouscat", "Le Burck", "Le Haillan", "Le Monteil",
-            "Le Taillan-Mdoc", "Le Vallon-Les Echoppes", "Les Eyquems", "Lormont",
-            "Magonty", "Martignas-sur-Jalle", "Nansouty - Saint Gens", "Nos",
-            "Palmer-Gravires-Cavailles", "Parempuyre", "Plaisance-Loret-Maregue",
-            "Saige", "Saint Augustin - Tauzin - Alphonse Dupeux",
-            "Saint-Aubin-de-Mdoc", "Saint-Louis-de-Montferrand",
-            "Saint-Mdard-en-Jalles", "Saint-Vincent-de-Paul", "Sardine",
-            "Talence", "Toctoucau", "Verthamon", "Villenave-d'Ornon",
-        ],
-        "lyon": [
-            "1er Arrondissement", "2e Arrondissement", "3e Arrondissement",
-            "4e Arrondissement", "5e Arrondissement", "6e Arrondissement",
-            "7e Arrondissement", "8e Arrondissement", "9e Arrondissement",
-        ],
-        "paris": [
-            "Batignolles-Monceau", "Bourse", "Buttes-Chaumont", "Buttes-Montmartre",
-            "Entrepôt", "Gobelins", "Hôtel-de-Ville", "Louvre", "Luxembourg",
-            "Ménilmontant", "Observatoire", "Opéra", "Palais-Bourbon", "Panthéon",
-            "Passy", "Popincourt", "Reuilly", "Temple", "Vaugirard", "Élysée",
-        ],
-        "pays-basque": [
-            "Ahaxe-Alciette-Bascassan", "Ahetze", "Aincille", "Ainhice-Mongelos",
-            "Ainhoa", "Aldudes", "Alos-Sibas-Abense", "AlÃ§ay-AlÃ§abÃ©hÃ©ty-Sunharette",
-            "Amendeuix-Oneix", "Amorots-Succos", "Anglet", "Anhaux", "Arbonne",
-            "Arcangues", "Arhansus", "Armendarits", "ArnÃ©guy",
-            "Aroue-Ithorots-OlhaÃ¯by", "Arrast-Larrebieu", "Arraute-Charritte",
-            "Ascain", "Ascarat", "Aussurucq", "Ayherre", "AÃ¯cirits-Camou-Suhast",
-            "Banca", "Barcus", "Bardos", "Bassussarry", "Bayonne",
-            "Beyrie-sur-Joyeuse", "Biarritz", "Bidache", "Bidarray", "Bidart",
-            "Biriatou", "Bonloc", "Boucau", "Briscous", "BÃ©guios",
-            "BÃ©hasque-Lapiste", "BÃ©horlÃ©guy", "Cambo-les-Bains", "Came", "Caro",
-            "Charritte-de-Bas", "ChÃ©raute", "Ciboure", "Domezain-Berraute",
-            "Espelette", "EspÃ¨s-Undurein", "EstÃ©renÃ§uby", "Etcharry", "Gabat",
-            "Gamarthe", "Garindein", "Garris", "Gotein-Libarrenx", "Guiche",
-            "GuÃ©thary", "Halsou", "Hasparren", "Haux", "Hendaye", "Hosta",
-            "HÃ©lette", "Ibarrolle", "Idaux-Mendy", "Iholdy", "Ilharre",
-            "Irissarry", "IroulÃ©guy", "Ispoure", "Isturits", "Itxassou",
-            "Jatxou", "Jaxu", "L'HÃ´pital-Saint-Blaise", "La Bastide-Clairence",
-            "Labets-Biscay", "Lacarre", "Lacarry-Arhan-Charritte-de-Haut",
-            "Laguinge-Restoue", "Lahonce", "Lantabat", "Larceveau-Arros-Cibits",
-            "Larrau", "Larressore", "Larribar-Sorhapuru", "Lasse", "Lecumberry",
-            "Lichans-Sunhar", "Lichos", "Licq-AthÃ©rey", "Louhossoa", "Macaye",
-            "Masparraute", "MaulÃ©on-Licharre", "Mendionde", "Menditte", "Mendive",
-            "Moncayolle-Larrory-Mendibieu", "Montory", "Mouguerre", "Musculdy",
-            "MÃ©harin", "Orsanco", "OrÃ¨gue", "Osserain-Rivareyte", "OssÃ¨s",
-            "Ostabat-Asme", "Pagolle", "Saint-Esteben", "Saint-Jean-Pied-de-Port",
-            "Saint-Jean-de-Luz", "Saint-Jean-le-Vieux", "Saint-Just-Ibarre",
-            "Saint-Martin-d'Arberoue", "Saint-Martin-d'Arrossa", "Saint-Michel",
-            "Saint-Palais", "Saint-Pierre-d'Irube", "Saint-PÃ©e-sur-Nivelle",
-            "Saint-Ã‰tienne-de-BaÃ¯gorry", "Sainte-EngrÃ¢ce", "Sames", "Sare",
-            "Sauguis-Saint-Ã‰tienne", "SouraÃ¯de", "Suhescun", "Tardets-Sorholus",
-            "Trois-Villes", "Uhart-Cize", "Uhart-Mixe", "Urcuit", "Urepel",
-            "Urrugne", "Urt", "Ustaritz", "Villefranque", "Viodos-Abense-de-Bas",
-        ],
-    },
-    "numeric_ranges": {
-        "latitude": {"min": 42.99585, "median": 48.85101, "max": 48.90150973482009},
-        "longitude": {"min": -1.78734, "median": 2.334438152611256, "max": 4.8978},
-        "accommodates": {"min": 1.0, "median": 3.0, "max": 16.0},
-        "bathrooms": {"min": 0.0, "median": 1.0, "max": 10.0},
-        "bedrooms": {"min": 0.0, "median": 1.0, "max": 12.0},
-        "beds": {"min": 0.0, "median": 2.0, "max": 20.0},
-        "minimum_nights": {"min": 1.0, "median": 2.0, "max": 365.0},
-        "number_of_reviews": {"min": 0.0, "median": 17.0, "max": 4760.0},
-        "review_scores_rating": {"min": 0.0, "median": 4.85, "max": 5.0},
-    },
-    "amenities": {
-        "has_dryer": "Sèche-linge dans le logement ou l’immeuble",
-        "has_ac": "Climatisation fixe ou mobile",
-        "has_dishwasher": "Lave-vaisselle",
-        "has_pool": "Accès à une piscine privée ou partagée",
-        "has_bathtub": "Baignoire",
-        "has_workspace": "Espace de travail dédié",
-        "has_balcony": "Terrasse ou balcon privé ou partagé",
-    },
-    "amenity_options": {
-        "Oui": 1,
-        "Non": 0,
-        "Inconnu": "np.nan",
-    },
-    "target": "price",
-    "unit": "EUR par nuit",
-    "descriptions": {
-        "ville": "Zone géographique de l’annonce.",
-        "neighbourhood_cleansed": "Quartier ou commune dans la zone choisie.",
-        "property_type": "Type de bien, par exemple un appartement entier.",
-        "room_type": "Type d’hébergement, par exemple logement entier ou chambre privée.",
-        "latitude": "Latitude du logement en degrés décimaux.",
-        "longitude": "Longitude du logement en degrés décimaux.",
-        "accommodates": "Nombre maximum de voyageurs.",
-        "bathrooms": "Nombre de salles de bain, demi-salles comprises.",
-        "bedrooms": "Nombre de chambres.",
-        "beds": "Nombre de lits.",
-        "minimum_nights": "Durée minimale de séjour en nuits.",
-        "number_of_reviews": "Nombre d’avis déjà reçus.",
-        "review_scores_rating": "Note globale sur 5. Laisser vide en l’absence de note.",
-        "host_is_superhost": "L’hôte a le statut Superhost.",
-        "sdb_partagee": "La salle de bain est partagée.",
-        "sans_avis": "Le logement n’a reçu aucun avis.",
-        "mois_snapshot": "Mois de collecte en texte, sans zéro initial. Ce mois ne donne pas la date du séjour.",
-        "has_dryer": "Sèche-linge dans le logement ou l’immeuble",
-        "has_ac": "Climatisation fixe ou mobile",
-        "has_dishwasher": "Lave-vaisselle",
-        "has_pool": "Accès à une piscine privée ou partagée",
-        "has_bathtub": "Baignoire",
-        "has_workspace": "Espace de travail dédié",
-        "has_balcony": "Terrasse ou balcon privé ou partagé",
-    },
+    "binary_features": BINARY_FEATURES,
+    "amenities": AMENITIES,
+    "numeric_ranges": DEFAULT_NUMERIC_RANGES,
+    "categories": DEFAULT_CATEGORIES,
+    "neighbourhoods_by_city": DEFAULT_NEIGHBOURHOODS_BY_CITY,
 }
+
+LABELS_CHAMPS = {
+    "ville": "Ville ou zone",
+    "neighbourhood_cleansed": "Quartier ou commune",
+    "property_type": "Type de bien",
+    "room_type": "Type de logement",
+    "accommodates": "Nombre de voyageurs",
+    "bathrooms": "Salles de bain",
+    "bedrooms": "Chambres",
+    "beds": "Lits",
+    "minimum_nights": "Durée minimale (nuits)",
+    "number_of_reviews": "Nombre d'avis",
+    "review_scores_rating": "Note moyenne (sur 5)",
+    "host_is_superhost": "Hôte Superhost",
+    "sdb_partagee": "Salle de bain partagée",
+    "sans_avis": "Logement sans avis",
+    "mois_snapshot": "Période de référence (mois)",
+}
+
+TRADUCTION_ROOM_TYPE = {
+    "Entire home/apt": "Logement entier",
+    "Private room": "Chambre privée",
+    "Shared room": "Chambre partagée",
+    "Hotel room": "Chambre d'hôtel",
+}
+
+TRADUCTION_MOIS_SNAPSHOT = {
+    "3": "Mars",
+    "6": "Juin",
+    "9": "Septembre",
+}
+
+TRADUCTION_VILLE = {
+    "paris": "Paris",
+    "lyon": "Lyon",
+    "bordeaux": "Bordeaux",
+    "pays-basque": "Pays basque",
+}
+
+TRADUCTION_MODELES = {
+    "ensemble": "Modèle combiné (recommandé)",
+    "catboost": "CatBoost",
+    "histgradientboosting": "Gradient Boosting histogramme",
+    "random_forest": "Forêt aléatoire",
+}
+
+TRADUCTION_COMMODITES = dict(AMENITIES)
+
+
+def traduire_property_type(valeur: str) -> str:
+    """Traduction lisible pour l'affichage tout en gardant la valeur brute pour le modèle."""
+    remplacements = {
+        "Entire rental unit": "Appartement en location",
+        "Entire home": "Maison entière",
+        "Entire condo": "Appartement en copropriété",
+        "Entire loft": "Loft",
+        "Entire townhouse": "Maison de ville",
+        "Entire villa": "Villa",
+        "Entire serviced apartment": "Appartement hôtelier",
+        "Entire guesthouse": "Maison d'hôtes entière",
+        "Entire guest suite": "Suite indépendante",
+        "Entire cottage": "Gîte / Chaumière",
+        "Entire chalet": "Chalet",
+        "Entire cabin": "Cabane",
+        "Entire bungalow": "Bungalow",
+        "Entire vacation home": "Maison de vacances",
+        "Entire bed and breakfast": "Chambre d'hôtes entière",
+        "Private room in rental unit": "Chambre privée en appartement",
+        "Private room in home": "Chambre privée en maison",
+        "Private room in condo": "Chambre privée en copropriété",
+        "Private room in townhouse": "Chambre privée en maison de ville",
+        "Private room in bed and breakfast": "Chambre privée en maison d'hôtes",
+        "Private room in guesthouse": "Chambre privée en dépendance",
+        "Room in hotel": "Chambre d'hôtel",
+        "Room in boutique hotel": "Chambre en hôtel-boutique",
+        "Room in aparthotel": "Chambre en appart'hôtel",
+        "Shared room in hostel": "Lit en auberge de jeunesse",
+    }
+    if valeur in remplacements:
+        return remplacements[valeur]
+    texte = valeur.replace("Entire ", "Logement entier — ")
+    texte = texte.replace("Private room in ", "Chambre privée — ")
+    texte = texte.replace("Shared room in ", "Chambre partagée — ")
+    texte = texte.replace("Room in ", "Chambre — ")
+    return texte
 
 
 def charger_schema(base_dir: Path) -> dict:
-    """Charge models_final/features.json s'il existe, sinon utilise SCHEMA par défaut."""
-    candidats = [
-        base_dir / "models_final" / "features.json",
-        base_dir / "features.json",
-        base_dir / "data" / "features.json",
-    ]
-    for chemin in candidats:
-        if chemin.exists():
-            with chemin.open(encoding="utf-8") as f:
-                data = json.load(f)
-            fusion = dict(SCHEMA)
-            fusion.update(data)
-            return fusion
-    return SCHEMA
+    """Charge le schéma actif en s'appuyant sur models_final/features.json si présent."""
+    schema = {
+        "features": list(FEATURES),
+        "dtypes": dict(DTYPES),
+        "binary_features": list(BINARY_FEATURES),
+        "amenities": dict(AMENITIES),
+        "numeric_ranges": {k: dict(v) for k, v in DEFAULT_NUMERIC_RANGES.items()},
+        "categories": {k: list(v) for k, v in DEFAULT_CATEGORIES.items()},
+        "neighbourhoods_by_city": {
+            k: list(v) for k, v in DEFAULT_NEIGHBOURHOODS_BY_CITY.items()
+        },
+    }
+
+    features_path = base_dir / "models_final" / "features.json"
+    if not features_path.exists():
+        return schema
+
+    data = json.loads(features_path.read_text(encoding="utf-8"))
+    if isinstance(data, dict):
+        if isinstance(data.get("features"), list) and data["features"]:
+            schema["features"] = list(data["features"])
+        if isinstance(data.get("dtypes"), dict):
+            schema["dtypes"].update(data["dtypes"])
+        if isinstance(data.get("numeric_ranges"), dict):
+            for k, v in data["numeric_ranges"].items():
+                if isinstance(v, dict):
+                    schema["numeric_ranges"].setdefault(k, {}).update(v)
+        if isinstance(data.get("categories"), dict):
+            for k, v in data["categories"].items():
+                if isinstance(v, list) and v:
+                    schema["categories"][k] = list(v)
+        if isinstance(data.get("neighbourhoods_by_city"), dict):
+            for k, v in data["neighbourhoods_by_city"].items():
+                if isinstance(v, list) and v:
+                    schema["neighbourhoods_by_city"][k] = list(v)
+
+    data_path = base_dir / "data" / "airbnb_clean.csv.gz"
+    if data_path.exists():
+        try:
+            import pandas as pd
+
+            df_cols = pd.read_csv(
+                data_path,
+                compression="gzip",
+                usecols=lambda c: c in {"ville", "neighbourhood_cleansed", "property_type", "room_type"},
+                low_memory=False,
+            )
+            if "ville" in df_cols.columns:
+                villes = sorted(df_cols["ville"].dropna().astype(str).unique().tolist())
+                if villes:
+                    schema["categories"]["ville"] = villes
+                if "neighbourhood_cleansed" in df_cols.columns:
+                    mapping = {}
+                    for v in villes:
+                        qs = sorted(
+                            df_cols.loc[df_cols["ville"] == v, "neighbourhood_cleansed"]
+                            .dropna()
+                            .astype(str)
+                            .unique()
+                            .tolist()
+                        )
+                        if qs:
+                            mapping[v] = qs
+                    if mapping:
+                        schema["neighbourhoods_by_city"] = mapping
+            for col in ("property_type", "room_type"):
+                if col in df_cols.columns:
+                    vals = sorted(df_cols[col].dropna().astype(str).unique().tolist())
+                    if vals:
+                        schema["categories"][col] = vals
+        except Exception:
+            pass
+
+    return schema
