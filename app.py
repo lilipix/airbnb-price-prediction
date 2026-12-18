@@ -322,8 +322,8 @@ with col_result:
             unsafe_allow_html=True,
         )
         borne = float(prix_secteur.quantile(0.97))
-        fig = go.Figure(go.Histogram(x=prix_secteur[prix_secteur <= borne], nbinsx=30, marker_color="#FFB59A"))
-        fig.add_vline(x=prix_estime, line_width=3, line_color="#FF5E62", annotation_text="Vous")
+        fig = go.Figure(go.Histogram(x=prix_secteur[prix_secteur <= borne], nbinsx=30, marker_color="#C4B5FD"))
+        fig.add_vline(x=prix_estime, line_width=3, line_color="#FF4D6D", annotation_text="Vous")
         fig.update_layout(
             height=190,
             margin=dict(l=0, r=0, t=10, b=0),
@@ -336,7 +336,7 @@ with col_result:
         st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
 
     coords = etat["entree"][["latitude", "longitude"]].iloc[:1]
-    st.map(coords, size=60, color="#FF5E62", height=200)
+    st.map(coords, size=60, color="#FF4D6D", height=200)
 
     if (
         etat["ville"] != ville
