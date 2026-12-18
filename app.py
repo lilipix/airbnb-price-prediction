@@ -268,21 +268,17 @@ with col_result:
             med_q = float(sub_q["price"].median())
             q25 = float(sub_q["price"].quantile(0.25))
             q75 = float(sub_q["price"].quantile(0.75))
-            ecart = prix_estime - med_q
             med_fmt = f"{med_q:,.0f} € / nuit".replace(",", " ")
-            ecart_fmt = f"{ecart:+.0f} € vs médiane".replace(",", " ")
-            delta_cls = "med-delta-pos" if ecart >= 0 else "med-delta-neg"
             ratio = max(10.0, min(100.0, (prix_estime / max(med_q * 2.0, 1.0)) * 100.0))
 
             median_html = (
                 f"<div class='med-footer'>"
                 f"<div class='med-row'>"
-                f"<div><div class='med-label'>Médiane du secteur — {quartier_aff}</div>"
+                f"<div><div class='med-label'>Prix médian observé dans le quartier</div>"
                 f"<div class='med-price'>{med_fmt}</div></div>"
-                f"<span class='{delta_cls}'>{ecart_fmt}</span>"
                 f"</div>"
                 f"<div class='med-bar-track'><div class='med-bar-fill' style='width:{ratio:.0f}%;'></div></div>"
-                f"<div class='med-range'>Fourchette habituelle (25% – 75%) : <strong>{q25:,.0f} € – {q75:,.0f} €</strong></div>"
+                f"<div class='med-range'>50 % des prix observés se situent entre <strong>{q25:,.0f} €</strong> et <strong>{q75:,.0f} €</strong></div>"
                 f"</div>"
             ).replace(",", " ")
 
@@ -320,26 +316,38 @@ with col_result:
         ].dropna()
 
     if prix_secteur is not None and len(prix_secteur) >= 20:
-        part_moins_chers = float((prix_secteur < prix_estime).mean() * 100)
         st.markdown(
-            f"<div class='verdict'>Votre logement serait plus cher que "
-            f"<strong>{part_moins_chers:.0f} %</strong> des annonces de {quartier_aff}.</div>",
+            "<div class='verdict'><strong>Distribution des prix observés dans le quartier</strong></div>",
             unsafe_allow_html=True,
         )
         borne = float(prix_secteur.quantile(0.97))
-        fig = go.Figure(go.Histogram(x=prix_secteur[prix_secteur <= borne], nbinsx=30, marker_color="#FFB8C4"))
-        fig.add_vline(x=prix_estime, line_width=3, line_color="#FF385C", annotation_text="Vous", annotation_font_color="#FF385C")
+        prix_affiches = prix_secteur[prix_secteur <= borne]
+        x_min = min(prix_affiches.min(), prix_estime)
+        x_max = max(prix_affiches.max(), prix_estime)
+        marge = max(1.0, (x_max - x_min) * 0.05)
+        fig = go.Figure(go.Histogram(x=prix_affiches, nbinsx=30, marker_color="#FFB8C4"))
+        fig.add_vline(
+            x=prix_estime, line_width=3, line_color="#FF385C",
+            annotation_text="Prix estimé", annotation_font_color="#FF385C",
+            annotation_position="top left" if prix_estime > (x_min + x_max) / 2 else "top right",
+        )
         fig.update_layout(
-            height=220,
-            margin=dict(l=0, r=0, t=10, b=40),
+            height=240,
+            margin=dict(l=0, r=0, t=30, b=40),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             showlegend=False,
             font=dict(color="#222222"),
             xaxis_title="Prix par nuit (€)",
-            yaxis_visible=False,
+            xaxis_range=[x_min - marge, x_max + marge],
+            yaxis_title="Nombre d'observations",
+            yaxis_automargin=True,
         )
         st.plotly_chart(fig, use_container_width=True, theme=None, config={"displayModeBar": False})
+        st.caption(
+            "Comparaison indicative avec les prix observés dans le quartier, "
+            "tous types de logements confondus."
+        )
 
     coords = etat["entree"][["latitude", "longitude"]].iloc[:1]
     carte = go.Figure(
