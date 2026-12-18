@@ -300,8 +300,6 @@ div.stButton > button[kind="primary"]:hover {
 }
 
 /* Sliders coral */
-[data-testid="stSlider"] div:has(> div[style*="translate"]) {
-    filter: saturate(2) brightness(1.12);
-}
+/* Sliders : couleur gérée par le thème (config.toml) */
 
 /* Carte : rendue en plotly (fond clair) */
