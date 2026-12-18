@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -30,6 +32,7 @@ st.set_page_config(
 )
 
 charger_css()
+charger_css(Path(__file__).resolve().parent / "ui.css")
 
 schema = charger_schema_actif()
 meta_modeles = charger_meta_modeles()
@@ -294,6 +297,8 @@ with col_result:
 
     carte_html = (
         f"<div class='est-card'>"
+        f"<div class='est-visual'><span class='est-city'>{ville_aff}</span>"
+        f"<span class='est-fav'>Estimation</span></div>"
         f"<div class='est-hero'>"
         f"<div class='est-top'>"
         f"<span class='est-badge'>{modele_aff}</span>"
@@ -322,21 +327,40 @@ with col_result:
             unsafe_allow_html=True,
         )
         borne = float(prix_secteur.quantile(0.97))
-        fig = go.Figure(go.Histogram(x=prix_secteur[prix_secteur <= borne], nbinsx=30, marker_color="#C4B5FD"))
-        fig.add_vline(x=prix_estime, line_width=3, line_color="#FF4D6D", annotation_text="Vous")
+        fig = go.Figure(go.Histogram(x=prix_secteur[prix_secteur <= borne], nbinsx=30, marker_color="#FFB8C4"))
+        fig.add_vline(x=prix_estime, line_width=3, line_color="#FF385C", annotation_text="Vous", annotation_font_color="#FF385C")
         fig.update_layout(
-            height=190,
-            margin=dict(l=0, r=0, t=10, b=0),
+            height=220,
+            margin=dict(l=0, r=0, t=10, b=40),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             showlegend=False,
+            font=dict(color="#222222"),
             xaxis_title="Prix par nuit (€)",
             yaxis_visible=False,
         )
-        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig, use_container_width=True, theme=None, config={"displayModeBar": False})
 
     coords = etat["entree"][["latitude", "longitude"]].iloc[:1]
-    st.map(coords, size=60, color="#FF4D6D", height=200)
+    carte = go.Figure(
+        go.Scattermap(
+            lat=coords["latitude"],
+            lon=coords["longitude"],
+            mode="markers",
+            marker=dict(size=18, color="#FF385C"),
+            hoverinfo="skip",
+        )
+    )
+    carte.update_layout(
+        map=dict(
+            style="carto-positron",
+            center=dict(lat=float(coords["latitude"].iloc[0]), lon=float(coords["longitude"].iloc[0])),
+            zoom=12,
+        ),
+        height=220,
+        margin=dict(l=0, r=0, t=0, b=0),
+    )
+    st.plotly_chart(carte, use_container_width=True, config={"displayModeBar": False})
 
     if (
         etat["ville"] != ville

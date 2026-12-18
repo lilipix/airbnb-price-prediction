@@ -1,0 +1,307 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+/* Airbnb revisité : blanc lumineux, corail, formes très arrondies */
+:root {
+    --bg-app: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F7F7F7;
+    --ink-main: #222222;
+    --ink-muted: #717171;
+    --accent-1: #FF385C;
+    --accent-2: #FF385C;
+    --coral-soft: #FFF1F3;
+    --border-soft: #E4E4E4;
+}
+
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+    color-scheme: light;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: var(--bg-app) !important;
+    color: var(--ink-main);
+}
+
+section[data-testid="stSidebar"] {
+    background: #F7F7F7 !important;
+    border-right: 1px solid var(--border-soft);
+}
+
+[data-testid="stWidgetLabel"] p,
+label p,
+.stMarkdown p {
+    color: var(--ink-main) !important;
+    font-weight: 600;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--ink-muted) !important;
+}
+
+/* Champs clairs, très arrondis */
+[data-testid="stSelectbox"] div:has(> input),
+[data-testid="stNumberInput"] div:has(> input),
+[data-baseweb="select"] > div,
+[data-baseweb="input"] {
+    background: #FFFFFF !important;
+    color: var(--ink-main) !important;
+    border: 1px solid #C9C9C9 !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stSelectbox"] input,
+[data-testid="stNumberInput"] input {
+    background: #FFFFFF !important;
+    color: var(--ink-main) !important;
+    -webkit-text-fill-color: var(--ink-main) !important;
+}
+
+[data-testid="stSelectbox"] div:has(> input):hover,
+[data-testid="stNumberInput"] div:has(> input):focus-within {
+    border-color: var(--ink-main) !important;
+}
+
+[data-baseweb="popover"] ul,
+[data-baseweb="popover"] li,
+[data-baseweb="menu"] {
+    background: #FFFFFF !important;
+    color: var(--ink-main) !important;
+}
+
+/* En-tête chaleureux */
+.main-header {
+    background: linear-gradient(135deg, #FFF1F3 0%, #FFFFFF 70%);
+    border: 1px solid #FFE0E5;
+    border-radius: 28px;
+    box-shadow: none;
+    padding: 2.2rem 2.4rem;
+    margin-bottom: 1.8rem;
+}
+
+.main-header h1 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 800;
+    font-size: 2.7rem;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--ink-main);
+}
+
+.main-header p {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    margin-top: 0.7rem;
+}
+
+.hero-pill {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 1px solid #FFD0D8;
+    color: var(--accent-1);
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.hero-accent {
+    color: var(--accent-1);
+    font-style: normal;
+    background: none;
+}
+
+/* Cartes du formulaire (blocs avec bordure) */
+div[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .section-title) {
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--ink-main);
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0.9rem;
+}
+
+/* Bouton principal */
+div.stButton > button[kind="primary"] {
+    background: linear-gradient(90deg, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 0.85rem 1.4rem;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+div.stButton > button[kind="primary"]:hover {
+    filter: brightness(0.93);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Prix animé */
+@property --n {
+    syntax: "<integer>";
+    initial-value: 0;
+    inherits: false;
+}
+
+.est-price {
+    counter-reset: prix var(--n);
+    animation: compte 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--ink-main);
+    letter-spacing: -0.03em;
+    display: inline;
+}
+
+.est-price::after {
+    content: counter(prix) " €";
+}
+
+.est-unit {
+    display: inline;
+    margin-left: 0.4rem;
+    font-size: 1rem;
+    color: var(--ink-muted);
+}
+
+.est-price + .est-unit::before {
+    content: "";
+}
+
+@keyframes compte {
+    from { --n: 0; }
+    to { --n: var(--p); }
+}
+
+/* Carte de résultat façon annonce */
+.est-card {
+    background: #FFFFFF;
+    border: none;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+.est-visual {
+    position: relative;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FF5A75 0%, #FF385C 55%, #E31C5F 100%);
+}
+
+.est-city {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    text-shadow: 0 2px 14px rgba(190, 30, 60, 0.35);
+}
+
+.est-fav {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    background: #FFFFFF;
+    color: var(--ink-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.est-hero {
+    background: #FFFFFF;
+    border-top: none;
+    padding: 1.2rem 1.4rem 1.1rem 1.4rem;
+}
+
+.est-badge {
+    background: var(--coral-soft);
+    border: none;
+    color: var(--accent-1);
+}
+
+.est-loc {
+    color: var(--ink-main);
+    font-weight: 700;
+}
+
+.chip {
+    background: var(--bg-soft);
+    border: none;
+    color: var(--ink-main);
+}
+
+.med-footer {
+    background: #F7F7F7;
+    border-top: 1px solid var(--border-soft);
+}
+
+.med-label,
+.med-range {
+    color: var(--ink-muted);
+}
+
+.med-price,
+.med-range strong {
+    color: var(--ink-main);
+}
+
+.med-bar-track {
+    background: #E4E4E4;
+}
+
+.med-bar-fill {
+    background: linear-gradient(90deg, #FF8FA3 0%, #FF385C 100%);
+}
+
+.med-delta-pos {
+    background: #E7F6EC;
+    border-color: #BFE3CB;
+    color: #137333;
+}
+
+.med-delta-neg {
+    background: var(--coral-soft);
+    border-color: #FFD0D8;
+    color: #C2183F;
+}
+
+.verdict {
+    background: var(--coral-soft);
+    border: none;
+    border-radius: 16px;
+    padding: 0.8rem 1rem;
+    font-size: 0.92rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Interrupteurs / cases : piste claire, coral quand actif */
+[data-testid="stCheckbox"] label > div:nth-of-type(1) {
+    background: #DDDDDD !important;
+    border-radius: 999px;
+}
+[data-testid="stCheckbox"] label:has(input:checked) > div:nth-of-type(1) {
+    background: #FF385C !important;
+}
+[data-testid="stCheckbox"] label > div:nth-of-type(1) > div {
+    background: #FFFFFF !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Sliders coral */
+[data-testid="stSlider"] div:has(> div[style*="translate"]) {
+    filter: saturate(2) brightness(1.12);
+}
+
+/* Carte : rendue en plotly (fond clair) */
