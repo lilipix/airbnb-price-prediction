@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from schema import DTYPES, SCHEMA, charger_schema
+from schema import CENTRES_VILLES, DTYPES, SCHEMA, charger_schema
 
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_FINAL_DIR = BASE_DIR / "models_final"
@@ -28,10 +28,10 @@ FALLBACK_MODELES = [
 ]
 
 METRIQUES_MODELES = {
-    "ensemble": "MAE test : 83,07 € (par défaut)",
+    "ensemble": "Erreur absolue moyenne sur le jeu de test : 83,07 €",
     "catboost": "Modèle CatBoost",
-    "histgradientboosting": "Modèle HistGradientBoosting",
-    "random_forest": "Modèle Random Forest",
+    "histgradientboosting": "Modèle Gradient Boosting histogramme",
+    "random_forest": "Modèle Forêt aléatoire",
 }
 
 
@@ -77,6 +77,34 @@ def charger_donnees(path: Path | None = None) -> pd.DataFrame | None:
     return None
 
 
+def coordonnees_auto(
+    df: pd.DataFrame | None,
+    ville: str,
+    quartier: str,
+    ranges: dict,
+) -> tuple[float, float]:
+    """Déduit automatiquement latitude et longitude à partir du quartier ou de la ville."""
+    lat_def, lon_def = CENTRES_VILLES.get(
+        ville,
+        (ranges["latitude"]["median"], ranges["longitude"]["median"]),
+    )
+
+    if df is not None and {"ville", "neighbourhood_cleansed", "latitude", "longitude"}.issubset(df.columns):
+        sub_q = df[(df["ville"] == ville) & (df["neighbourhood_cleansed"] == quartier)]
+        if not sub_q.empty and sub_q["latitude"].notna().any() and sub_q["longitude"].notna().any():
+            lat_def = float(sub_q["latitude"].median())
+            lon_def = float(sub_q["longitude"].median())
+        else:
+            sub_v = df[df["ville"] == ville]
+            if not sub_v.empty and sub_v["latitude"].notna().any() and sub_v["longitude"].notna().any():
+                lat_def = float(sub_v["latitude"].median())
+                lon_def = float(sub_v["longitude"].median())
+
+    lat = float(np.clip(lat_def, ranges["latitude"]["min"], ranges["latitude"]["max"]))
+    lon = float(np.clip(lon_def, ranges["longitude"]["min"], ranges["longitude"]["max"]))
+    return lat, lon
+
+
 def construire_entree(valeurs: dict, schema: dict | None = None) -> pd.DataFrame:
     schema_actif = schema or SCHEMA
     ordre_features = schema_actif["features"]
@@ -120,12 +148,8 @@ def construire_entree(valeurs: dict, schema: dict | None = None) -> pd.DataFrame
         if col not in df_row.columns:
             continue
         if col in binary_cols:
-            # Préserve 0, 1 ou np.nan (compatible avec prepare_inputs)
             df_row[col] = pd.to_numeric(df_row[col], errors="coerce")
-            if df_row[col].isna().any():
-                df_row[col] = df_row[col].astype("float64")
-            else:
-                df_row[col] = df_row[col].astype("int64")
+            df_row[col] = df_row[col].astype("float64") if df_row[col].isna().any() else df_row[col].astype("int64")
         elif dtype_str == "string":
             df_row[col] = df_row[col].astype("string")
         elif dtype_str == "int64":
@@ -142,8 +166,7 @@ def construire_entree(valeurs: dict, schema: dict | None = None) -> pd.DataFrame
 def predire_prix(df_entree: pd.DataFrame, nom_modele: str) -> float:
     if predict_prices is None:
         raise ImportError(
-            "Impossible d'importer `predict_prices` depuis `models_final/predict.py`. "
-            "Vérifiez que `models_final/` est présent et complet."
+            "Impossible d'importer `predict_prices` depuis `models_final/predict.py`."
         )
 
     resultat = predict_prices(df_entree, choice=nom_modele)
