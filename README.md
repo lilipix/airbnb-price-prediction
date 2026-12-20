@@ -4,6 +4,11 @@ Ce projet utilise les données d’Inside Airbnb pour estimer le prix d’une nu
 
 [Lancer l’application Streamlit et voir les captures d’écran](#application-streamlit)
 
+## Présentation du projet
+
+- [Présentation du projet (PDF)](docs/presentation/Airbnb%20—%20Présentation%20Machine%20Learning.pdf)
+- [Présentation PowerPoint](docs/presentation/Airbnb%20—%20Présentation%20Machine%20Learning%20.pptx)
+
 ## Jeu de données
 
 Le fichier `data/airbnb_clean.csv.gz` contient les données nettoyées, soit 175 907 lignes et 42 colonnes. Vous pouvez le lire directement avec pandas, sans le décompresser.
@@ -38,11 +43,11 @@ L’objectif est de prédire le prix d’une nuit à partir de la localisation d
 
 Les données sont réparties en trois sous-ensembles indépendants.
 
-| Sous-ensemble | Observations | Utilisation |
-|---|---:|---|
-| Entraînement (70 %) | 123 115 | Entraînement des modèles et réglage des hyperparamètres |
-| Validation (15 %) | 26 438 | Comparaison et sélection des modèles |
-| Test (15 %) | 26 354 | Évaluation finale |
+| Sous-ensemble        | Observations | Utilisation                                                 |
+| -------------------- | -----------: | ----------------------------------------------------------- |
+| Entraînement (70 %) |      123 115 | Entraînement des modèles et réglage des hyperparamètres |
+| Validation (15 %)    |       26 438 | Comparaison et sélection des modèles                      |
+| Test (15 %)          |       26 354 | Évaluation finale                                          |
 
 La méthode `GroupShuffleSplit` regroupe les observations par identifiant d’annonce pour éviter qu’un même logement apparaisse dans plusieurs sous-ensembles.
 
@@ -70,17 +75,17 @@ Trois indicateurs permettent de comparer leurs performances.
 
 Toutes les expériences utilisent le même jeu de validation pour mesurer l’effet de chaque modification sur la précision des prédictions.
 
-| Version | Expérience | Meilleure MAE en validation |
-|---|---|---:|
-| Référence | `DummyRegressor` | 155,92 € |
-| V1 | Comparaison initiale des modèles | 99,41 € |
-| V2.1 | Ajout d’une variable temporelle | 100,20 € |
-| V2.2 | Transformation logarithmique du prix | 87,06 € |
-| V2.3 | Variable temporelle et transformation logarithmique | 86,58 € |
-| V2.4 | Création de variables décrivant les équipements | 84,05 € |
-| V2.5 | Optimisation des hyperparamètres | 80,93 € |
-| V2.6 | Filtrage des prix extrêmes à l’entraînement | 82,84 € |
-| V2.7 | Combinaison de modèles | **80,32 €** |
+| Version     | Expérience                                         | Meilleure MAE en validation |
+| ----------- | --------------------------------------------------- | --------------------------: |
+| Référence | `DummyRegressor`                                  |                   155,92 € |
+| V1          | Comparaison initiale des modèles                   |                    99,41 € |
+| V2.1        | Ajout d’une variable temporelle                    |                   100,20 € |
+| V2.2        | Transformation logarithmique du prix                |                    87,06 € |
+| V2.3        | Variable temporelle et transformation logarithmique |                    86,58 € |
+| V2.4        | Création de variables décrivant les équipements  |                    84,05 € |
+| V2.5        | Optimisation des hyperparamètres                   |                    80,93 € |
+| V2.6        | Filtrage des prix extrêmes à l’entraînement     |                    82,84 € |
+| V2.7        | Combinaison de modèles                             |          **80,32 €** |
 
 L’optimisation des hyperparamètres s’appuie sur `RandomizedSearchCV` et `GroupKFold`. Le filtrage des prix extrêmes a été écarté car il réduisait la précision globale.
 
@@ -90,14 +95,14 @@ Le modèle final calcule la moyenne à parts égales des prédictions de deux mo
 
 Les modèles finaux utilisent 24 variables réparties en six catégories.
 
-| Catégorie | Variables |
-|---|---|
-| Localisation | Ville, quartier, latitude et longitude |
-| Logement | Type de bien, type de logement, capacité d’accueil, nombre de chambres, de lits et de salles de bain |
-| Conditions de réservation | Nombre minimal de nuits |
-| Hôte et avis | Statut Superhost, nombre d’avis, note et indicateur d’absence d’avis |
-| Période | Mois de collecte, utilisé pour approximer la période de location |
-| Équipements | Sèche-linge, climatisation, lave-vaisselle, piscine, baignoire, espace de travail et balcon ou terrasse |
+| Catégorie                 | Variables                                                                                                |
+| -------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Localisation               | Ville, quartier, latitude et longitude                                                                   |
+| Logement                   | Type de bien, type de logement, capacité d’accueil, nombre de chambres, de lits et de salles de bain   |
+| Conditions de réservation | Nombre minimal de nuits                                                                                  |
+| Hôte et avis              | Statut Superhost, nombre d’avis, note et indicateur d’absence d’avis                                  |
+| Période                   | Mois de collecte, utilisé pour approximer la période de location                                       |
+| Équipements               | Sèche-linge, climatisation, lave-vaisselle, piscine, baignoire, espace de travail et balcon ou terrasse |
 
 Le fichier [models_final/features.json](models_final/features.json) précise le type et les valeurs acceptées pour chaque variable.
 
@@ -105,25 +110,25 @@ Le fichier [models_final/features.json](models_final/features.json) précise le 
 
 La sélection du modèle combiné repose sur le jeu de validation. L’évaluation finale utilise un jeu de test indépendant dont les annonces n’ont servi ni à l’entraînement ni à la sélection des modèles.
 
-| Modèle | MAE | RMSE | R² |
-|---|---:|---:|---:|
-| Modèle de référence | 158,20 € | 562,84 € | -0,027 |
-| CatBoost V1 | 104,56 € | 525,28 € | 0,106 |
-| Forêt aléatoire | 88,31 € | 482,94 € | 0,244 |
-| CatBoost optimisé | 83,78 € | 482,86 € | 0,244 |
-| Gradient Boosting par histogrammes optimisé | 83,54 € | 475,79 € | 0,266 |
-| **Modèle combiné (50/50)** | **83,07 €** | 478,20 € | 0,259 |
+| Modèle                                      |                MAE |      RMSE |    R² |
+| -------------------------------------------- | -----------------: | --------: | -----: |
+| Modèle de référence                       |          158,20 € | 562,84 € | -0,027 |
+| CatBoost V1                                  |          104,56 € | 525,28 € |  0,106 |
+| Forêt aléatoire                            |           88,31 € | 482,94 € |  0,244 |
+| CatBoost optimisé                           |           83,78 € | 482,86 € |  0,244 |
+| Gradient Boosting par histogrammes optimisé |           83,54 € | 475,79 € |  0,266 |
+| **Modèle combiné (50/50)**           | **83,07 €** | 478,20 € |  0,259 |
 
 Sur le jeu de test, le modèle combiné réduit l’erreur absolue moyenne de **47,49 %** par rapport au modèle de référence et de **20,56 %** par rapport à la première version de CatBoost.
 
 ### Résultats par destination
 
 | Destination | MAE sur le jeu de test |
-|---|---:|
-| Lyon | 33,84 € |
-| Bordeaux | 35,82 € |
-| Pays basque | 52,03 € |
-| Paris | 102,94 € |
+| ----------- | ---------------------: |
+| Lyon        |               33,84 € |
+| Bordeaux    |               35,82 € |
+| Pays basque |               52,03 € |
+| Paris       |              102,94 € |
 
 ### Limites du modèle
 
@@ -155,11 +160,11 @@ airbnb-price-prediction/
 
 ### Notebooks de modélisation
 
-| Notebook | Description |
-|---|---|
-| `model_comparison.ipynb` | Prétraitement initial, entraînement et comparaison des sept modèles |
-| `model_optimization.ipynb` | Création de variables, réglage des hyperparamètres et essais de combinaison de modèles |
-| `model_final_evaluation.ipynb` | Évaluation finale sur le jeu de test et export des modèles |
+| Notebook                         | Description                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------ |
+| `model_comparison.ipynb`       | Prétraitement initial, entraînement et comparaison des sept modèles                     |
+| `model_optimization.ipynb`     | Création de variables, réglage des hyperparamètres et essais de combinaison de modèles |
+| `model_final_evaluation.ipynb` | Évaluation finale sur le jeu de test et export des modèles                               |
 
 Les notebooks contiennent les résultats des expériences et les graphiques associés. Les options d’entraînement sont désactivées par défaut pour éviter d’écraser les modèles existants.
 
