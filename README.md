@@ -6,8 +6,8 @@ Ce projet utilise les données d’Inside Airbnb pour estimer le prix d’une nu
 
 ## Présentation du projet
 
-- [Présentation du projet (PDF)](docs/presentation/Airbnb%20—%20Présentation%20Machine%20Learning.pdf)
-- [Présentation PowerPoint](docs/presentation/Airbnb%20—%20Présentation%20Machine%20Learning%20.pptx)
+- [Présentation du projet (PDF)](docs/presentation/Airbnb_Presentation_Machine_Learning.pdf)
+- [Présentation PowerPoint](docs/presentation/Airbnb_Presentation_Machine_Learning.pptx)
 
 ## Jeu de données
 
