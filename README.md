@@ -23,7 +23,7 @@ Le notebook `notebooks/AirBnB_1_collecte_nettoyage2.ipynb` a généré cette arc
 
 ## Reproduire le nettoyage
 
-Installez Python, Jupyter, pandas, NumPy, Matplotlib et Seaborn, puis exécutez le notebook depuis la racine du projet. Il télécharge les fichiers sources dans `data/raw/` et **remplace le jeu de données existant** dans `data/airbnb_clean.csv.gz`. Git ne suit pas les fichiers bruts.
+Suivez les [instructions d’installation pour les notebooks](#installation), puis exécutez le notebook depuis la racine du projet. Il télécharge les fichiers sources dans `data/raw/` et **remplace le jeu de données existant** dans `data/airbnb_clean.csv.gz`. Git ne suit pas les fichiers bruts.
 
 Le notebook complète la liste des dates saisies manuellement avec les liens trouvés sur Inside Airbnb. La recherche automatique peut manquer certaines dates et les anciennes archives peuvent devenir indisponibles. Le résultat peut donc varier selon les fichiers disponibles et les dates configurées.
 
@@ -154,7 +154,8 @@ airbnb-price-prediction/
 ├── reports/
 │   └── figures/          # Graphiques d’évaluation
 ├── app.py                # Application Streamlit
-├── requirements.txt
+├── requirements.txt      # Application Streamlit et modèles
+├── requirements-dev.txt  # Application, notebooks et analyses
 └── README.md
 ```
 
@@ -170,13 +171,26 @@ Les notebooks contiennent les résultats des expériences et les graphiques asso
 
 ## Installation
 
-Depuis la racine du projet, créez un environnement virtuel Python, activez-le et installez les dépendances du projet.
+Depuis la racine du projet, créez et activez un environnement virtuel. Le projet a été testé avec Python 3.10.12.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
 ```
+
+Pour **l’application seule**, installez les dépendances de Streamlit et des modèles.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Pour **les notebooks et l’entraînement**, utilisez la commande suivante. Le fichier `requirements-dev.txt` inclut déjà `requirements.txt`.
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+Lancez Jupyter avec `python -m jupyter lab` depuis la racine du projet. Dans VS Code, sélectionnez le noyau Python de `.venv` dans le notebook.
 
 ## Application Streamlit
 
@@ -184,14 +198,17 @@ L’application estime le prix d’une nuit en euros et le compare aux prix obse
 
 ### Lancer l’application en local
 
-Après avoir [installé les dépendances du projet](#installation), gardez l’environnement virtuel actif et exécutez ces commandes depuis la racine du projet.
+Après avoir [installé les dépendances du projet](#installation), gardez l’environnement virtuel actif et exécutez cette commande depuis la racine du projet.
 
 ```bash
-python -m pip install streamlit
 python -m streamlit run app.py
 ```
 
 Ouvrez [http://localhost:8501](http://localhost:8501) sur l’ordinateur où vous avez lancé Streamlit. Gardez le terminal ouvert pendant l’utilisation de l’application. Si Streamlit utilise un autre port, suivez le lien local affiché dans le terminal.
+
+### Déployer sur Streamlit Community Cloud
+
+Sélectionnez `app.py` comme fichier principal. Community Cloud utilise le fichier `requirements.txt` à la racine du dépôt. Les outils de développement restent dans `requirements-dev.txt`.
 
 ### Estimer le prix d’une nuit
 
