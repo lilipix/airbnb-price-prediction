@@ -68,7 +68,7 @@ with st.sidebar:
 st.markdown(
     "<div class='main-header'>"
     "<span class='hero-pill'>Paris · Lyon · Bordeaux · Pays basque</span>"
-    "<h1>Combien vaut votre logement <span class='hero-accent'>la nuit</span> ?</h1>"
+    "<h1>Combien vaut votre logement pour <span class='hero-accent'>la nuit</span> ?</h1>"
     "<p>Décrivez-le, puis comparez-le aux annonces réelles de son quartier.</p>"
     "</div>",
     unsafe_allow_html=True,
