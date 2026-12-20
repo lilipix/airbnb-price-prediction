@@ -2,7 +2,7 @@
 
 Ce projet utilise les données d’Inside Airbnb pour estimer le prix d’une nuit à Paris, à Lyon, à Bordeaux et au Pays basque.
 
-[Lancer l’application Streamlit et voir les captures d’écran](#application-streamlit)
+**[Essayer l’application en ligne](https://airbnb-price-prediction-vz2nioaenhlkygvdc2pqsv.streamlit.app/)** · [Voir le guide et les captures d’écran](#application-streamlit)
 
 ## Présentation du projet
 
@@ -194,7 +194,7 @@ Lancez Jupyter avec `python -m jupyter lab` depuis la racine du projet. Dans VS 
 
 ## Application Streamlit
 
-L’application estime le prix d’une nuit en euros et le compare aux prix observés dans le même quartier. Elle charge directement les modèles déjà entraînés depuis [models_final/](models_final/).
+[Ouvrez l’application en ligne](https://airbnb-price-prediction-vz2nioaenhlkygvdc2pqsv.streamlit.app/) pour estimer le prix d’une nuit en euros et le comparer aux prix observés dans le même quartier. L’application charge directement les modèles déjà entraînés depuis [models_final/](models_final/).
 
 ### Lancer l’application en local
 
